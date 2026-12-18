@@ -1,0 +1,253 @@
+/* Base styles preserved from DEVAN ANIME */
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#080910;color:#f6f6fb;font-family:Inter,Arial,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input{font:inherit}.ambient{position:fixed;width:360px;height:360px;border-radius:50%;filter:blur(110px);opacity:.16;pointer-events:none;z-index:-1}.ambient-one{background:#7738ff;top:120px;left:-180px}.ambient-two{background:#00c8e8;right:-190px;top:520px}.topbar{height:84px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#080910e8;position:sticky;top:0;z-index:10;backdrop-filter:blur(18px)}.brand{display:flex;align-items:center;gap:11px;font:700 15px Orbitron,sans-serif;letter-spacing:1px}.brand b{color:#a77aff}.brand small{display:block;font:500 8px Inter,sans-serif;letter-spacing:2.1px;color:#85859a;margin-top:5px}.brand-mark{width:38px;height:38px;border:1px solid #8c5bff;border-radius:11px;display:grid;place-items:center;color:#c3a4ff;font:800 23px Orbitron;box-shadow:0 0 20px #8b5cff33}.topbar nav{display:flex;gap:32px;color:#aaaabb;font-size:12px}.topbar nav a:hover{color:#c8aaff}.search{display:flex;align-items:center;gap:8px;background:#11121e;border:1px solid #29283c;border-radius:30px;padding:9px 14px;color:#a98aff}.search input{width:140px;background:none;border:0;outline:0;color:white;font-size:11px}.hero{min-height:470px;padding:75px 10% 65px;display:flex;align-items:center;position:relative;overflow:hidden}.hero-copy{position:relative;z-index:2;max-width:550px}.eyebrow{font-size:9px;letter-spacing:2.5px;color:#a98aff;font-weight:700}.eyebrow span{display:inline-block;width:22px;height:2px;background:#a98aff;vertical-align:middle;margin-right:8px}.hero h1,.detail-copy h1{font:800 clamp(40px,6vw,68px)/1.08 Orbitron,sans-serif;letter-spacing:-3px;margin:20px 0}.hero h1 em,.section-heading h2 em{font-style:normal;color:#a980ff;text-shadow:0 0 32px #8b5cff55}.hero-text{max-width:390px;color:#a2a2b4;font-size:13px;line-height:1.8;margin-bottom:28px}.primary-btn{display:inline-flex;align-items:center;gap:24px;background:linear-gradient(100deg,#7744e9,#a15eff);color:white;border:0;border-radius:7px;padding:14px 19px;font-size:10px;font-weight:800;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 28px #8c52ef38}.hero-art{position:absolute;right:12%;top:50%;transform:translateY(-50%);width:330px;height:330px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#522c9a66 0,#17152d55 36%,transparent 68%)}.orbit{position:absolute;border:1px solid #a77aff55;border-radius:50%;transform:rotate(-25deg)}.orbit-a{width:300px;height:125px}.orbit-b{width:245px;height:245px;border-color:#21d9e955}.energy-core{width:145px;height:145px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d8c4ff,#7a42d9 35%,#171127 72%);font:800 42px Orbitron;color:white;box-shadow:0 0 65px #8d54ff99,0 0 120px #00d5ed33}.hero-caption{position:absolute;bottom:25px;right:-35px;font:700 9px/1.8 Orbitron;letter-spacing:2px;color:#aaa4c3}.hero-caption b{color:#c4a7ff}.hero-index{position:absolute;bottom:30px;left:7%;font:700 12px Orbitron;color:#a77aff}.hero-index span{color:#666}.section{padding:34px 7% 50px}.section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:23px}.section-heading h2{font:700 27px Orbitron;margin:8px 0 0}.section-note{color:#747489;font-size:10px}.genre-row{display:flex;gap:9px;flex-wrap:wrap}.genre{background:#11121e;color:#9292a6;border:1px solid #27273a;padding:9px 17px;border-radius:30px;font-size:10px;cursor:pointer}.genre.active,.genre:hover{background:#8a58ec22;border-color:#9668f7;color:#c9b0ff}.anime-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.anime-card{background:transparent;border:0;color:white;text-align:left;padding:0;cursor:pointer;min-width:0}.poster{height:225px;border-radius:11px;position:relative;overflow:hidden;display:grid;place-items:center;border:1px solid #ffffff18;transition:.25s}.anime-card:hover .poster{transform:translateY(-5px);box-shadow:0 14px 35px #0008}.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#08091099,transparent 65%)}.poster-symbol{font-size:105px;font-family:serif;color:#ffffffc9;text-shadow:0 0 35px #fff8;z-index:1}.poster-tag{position:absolute;top:14px;left:13px;font:700 8px Orbitron;letter-spacing:1.5px;z-index:2}.poster-dragon{background:radial-gradient(circle at 50% 38%,#ffbd4a,#d94a19 35%,#2d1018 80%)}.poster-naruto{background:radial-gradient(circle at 50% 35%,#ffb23d,#db5a19 42%,#2d1421 82%)}.poster-piece{background:radial-gradient(circle at 50% 40%,#35c8d2,#17608d 42%,#10152d 82%)}.poster-titan{background:radial-gradient(circle at 50% 40%,#a9a06a,#56513a 42%,#171923 82%)}.card-meta{display:block;color:#a77aff;font-size:8px;letter-spacing:1.5px;margin:14px 0 7px}.anime-card strong{display:block;font:700 15px Orbitron}.anime-card small{display:block;color:#77778c;font-size:10px;margin-top:6px}.empty-state{color:#aaa;text-align:center;padding:35px}footer{border-top:1px solid #ffffff12;padding:25px 7%;display:flex;align-items:center;justify-content:space-between;color:#68687b;font-size:8px;letter-spacing:1px}.detail-hero{padding:35px 9% 65px;background:radial-gradient(ellipse at 70% 45%,#43236b55,transparent 55%)}.back-btn{border:1px solid #39334d;background:#11121e;color:#c4b0ef;padding:10px 14px;border-radius:6px;font-size:9px;letter-spacing:1px;cursor:pointer;margin-bottom:35px}.detail-layout{display:grid;grid-template-columns:260px 1fr;gap:50px;align-items:center;max-width:1000px;margin:auto}.detail-poster{height:355px;border-radius:14px;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#ffbd4a,#d94a19 40%,#2d1018 82%);border:1px solid #ffffff22;box-shadow:0 20px 60px #0008}.detail-poster span{font:120px serif;color:#fff;text-shadow:0 0 40px #fff9}.detail-copy h1{font-size:clamp(34px,5vw,55px);margin:13px 0}.detail-tags{display:flex;gap:9px;flex-wrap:wrap}.detail-tags span{font-size:8px;letter-spacing:1px;color:#c7b5ed;background:#ffffff0b;border:1px solid #ffffff1b;padding:8px 10px;border-radius:20px}.detail-description{max-width:580px;color:#aaaabb;font-size:13px;line-height:1.9;margin:23px 0}.detail-actions{display:flex;gap:12px;flex-wrap:wrap}.secondary-btn{background:#151522;border:1px solid #39334d;color:#d4c5f4;border-radius:7px;padding:13px 17px;font-size:9px;letter-spacing:1px;cursor:pointer}.legal-note{color:#77778a;font-size:9px;margin-top:16px}.detail-info{max-width:1000px;margin:auto}.info-panel{background:#11121e;border:1px solid #29283c;border-radius:12px;padding:25px;max-width:700px}.info-panel h3{font:700 14px Orbitron}.info-panel p{color:#a1a1b2;font-size:12px;line-height:1.8}.info-line{display:flex;justify-content:space-between;border-top:1px solid #ffffff12;padding:14px 0;font-size:10px}.info-line span{color:#8e78c0;letter-spacing:1px}.info-line b{color:#c8c8d5}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:#242039;border:1px solid #8a61df;color:#eee;padding:12px 18px;border-radius:8px;font-size:11px;transition:.25s;z-index:20;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}[hidden]{display:none!important}
+
+/* Dragon Ball season and episode index */
+.episode-section{max-width:1100px;margin:0 auto;padding-top:10px}
+.season-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 30px}
+.season-btn{display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;padding:16px;background:#11121e;border:1px solid #29283c;border-radius:10px;color:#aaaabb;cursor:pointer;min-height:105px}
+.season-btn span{font:700 8px Orbitron;letter-spacing:1.5px;color:#a980ff}
+.season-btn strong{font:600 11px Inter;color:#f6f6fb;line-height:1.5}
+.season-btn small{font-size:9px;color:#85859a}
+.season-btn.active,.season-btn:hover{border-color:#9867f5;background:#8a58ec20;box-shadow:0 0 22px #8a58ec16}
+.episode-heading{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+.episode-heading h3{font:700 17px Orbitron;margin:0}
+.episode-heading span{font-size:10px;color:#9b8abf}
+.episode-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.episode-row{display:flex;align-items:flex-start;gap:13px;padding:14px;background:#11121e;border:1px solid #29283c;border-radius:8px;min-width:0}
+.episode-number{font:700 13px Orbitron;color:#a980ff;padding-top:2px}
+.episode-copy{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.episode-copy strong{font-size:12px;color:#eee}
+.episode-copy small{font-size:9px;color:#85859a}
+.episode-watch{background:#211a32;border:1px solid #59417e;color:#cdb7ff;border-radius:5px;padding:8px 9px;font-size:8px;font-weight:700;letter-spacing:.7px;cursor:pointer}
+.episode-watch:hover{background:#7545c8;color:white}
+
+/* Watch player & neon cinema system */
+:root{--da-bg:#080812;--da-panel:#141321;--da-purple:#b15cff;--da-cyan:#20d9ef;--da-muted:#aaa7bb}
+body{background:radial-gradient(ellipse at 50% -18%,#32144b 0,transparent 48%),linear-gradient(180deg,#090812,#0c0b16 65%,#090912);padding-bottom:0}
+.topbar{height:76px;padding:0 5.5%;background:rgba(8,8,18,.92);border-bottom:1px solid #a855f744;box-shadow:0 10px 35px #0006}
+.brand{display:flex;align-items:center;gap:9px;min-width:max-content}
+.brand-wordmark{font:800 14px Orbitron,sans-serif;letter-spacing:1px;color:#f7f2ff}
+.brand-wordmark b{color:#bd82ff}
+.brand-wordmark small{display:block;margin-top:4px;font:600 7px Inter,sans-serif;letter-spacing:2px;color:#a39bb7}
+.desktop-nav{display:flex;gap:24px;color:#aaa8ba;font-size:11px}
+.desktop-nav a{transition:color .2s}.desktop-nav a:hover{color:var(--da-cyan)}
+.search-wrap{position:relative}
+.search{background:#171525;border:1px solid #55436c;box-shadow:inset 0 0 16px #a855f710}
+.search:focus-within{border-color:var(--da-cyan);box-shadow:0 0 18px #22d3ee25}
+.search input{width:150px}.search kbd{font:600 7px Inter,sans-serif;letter-spacing:1px;color:#827b98}
+.search-suggestions{position:absolute;top:calc(100% + 9px);right:0;width:min(320px,88vw);padding:7px;background:#141321;border:1px solid #8056ad;border-radius:13px;z-index:60;box-shadow:0 20px 50px #000d}
+.suggestion-item{display:flex;align-items:center;gap:11px;width:100%;padding:10px;border:0;border-radius:9px;background:transparent;color:white;text-align:left;cursor:pointer}
+.suggestion-item:hover{background:#a855f72b}
+.suggestion-symbol{width:40px;height:44px;display:grid;place-items:center;border-radius:8px;background:linear-gradient(145deg,#592b83,#111827);font-size:22px}
+.suggestion-info strong,.suggestion-info small{display:block}.suggestion-info strong{font-size:11px}.suggestion-info small{font-size:8px;color:#aaa1bd;margin-top:4px}
+.suggestion-empty{padding:15px;color:#aaa;font-size:10px}
+.profile-button{width:36px;height:36px;border-radius:50%;border:1px solid #9870c8;color:#e2d2ff;background:#211630;cursor:pointer}
+.hero{min-height:500px;padding:70px 8%;background:radial-gradient(ellipse at 78% 45%,#5b2c91 0%,#24143f 24%,transparent 52%),linear-gradient(105deg,#080812 0%,#101020 58%,#17102a 100%);isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#090812 0%,transparent 27%),radial-gradient(ellipse at 75% 45%,#9b4cff22,transparent 50%)}
+.hero h1{font-size:clamp(42px,6vw,72px);letter-spacing:-2.8px;text-shadow:0 4px 30px #0009}
+.hero h1 em{background:linear-gradient(90deg,#f3eaff,#bb83ff 50%,#28dff0);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:none}
+.hero-text{color:#d0c9dc;max-width:430px}
+.hero-art{right:8%;width:370px;height:370px;background:radial-gradient(circle,#5e2e9b44 0,#17152d33 45%,transparent 70%)}
+.energy-core{position:relative;font:800 35px Orbitron,sans-serif;letter-spacing:-3px;background:linear-gradient(145deg,#d6c4ff,#7944cb 45%,#101321);border:1px solid #d3b4ff;box-shadow:0 0 55px #9d50ff99,0 0 110px #00d5ed44}
+.energy-core span{background:linear-gradient(145deg,#fff,#d8b8ff 48%,#28dff0);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:0 0 22px #bd82ff66}
+.energy-core i{position:absolute;width:175px;height:175px;border:1px solid #f4d56a66;border-radius:50%;box-shadow:0 0 25px #ffb52c22}
+.primary-btn{background:linear-gradient(100deg,#922bdf,#a13cf0 52%,#00bfd7);border:1px solid #ffffff50;box-shadow:0 8px 30px #8b45ef66}
+.section{padding:36px 6% 48px}
+.section-heading h2{font-size:25px}
+.genre{background:#191727bd;border-color:#ffffff25;color:#c0bbcc;padding:10px 17px;backdrop-filter:blur(12px)}
+.genre.active,.genre:hover{border-color:#22d9ee;color:#d8fbff;background:#22d9ee18;box-shadow:0 0 18px #22d9ee35}
+.anime-grid{gap:20px}
+.poster{border-radius:14px;background-color:#171329;border:1px solid #ffffff26;box-shadow:0 8px 22px #0006}
+.poster-symbol{position:relative;z-index:2;text-shadow:0 3px 24px #000,0 0 24px #fff8}
+.poster:after{z-index:1;background:linear-gradient(0deg,#080812d9,transparent 70%)}
+.poster-tag{z-index:3;background:#0b0a17a8;padding:6px 8px;border:1px solid #ffffff30;border-radius:20px}
+.card-meta{color:#c28aff}
+.anime-card strong{font-family:Inter,sans-serif;font-size:15px;letter-spacing:-.2px}
+.anime-card small{color:#aaa5b8}
+.anime-card:hover .poster{border-color:#b66bff;box-shadow:0 14px 36px #a855f744}
+.my-list-section{border-top:1px solid #ffffff13;background:linear-gradient(180deg,#100d1b,#090912)}
+.my-list-section .anime-grid:empty{display:none}
+.detail-hero{background:radial-gradient(ellipse at 75% 45%,#51247a66,transparent 58%)}
+.info-panel{background:linear-gradient(145deg,#191626,#0f0e19);border-color:#8052a755}
+.back-btn,.secondary-btn{border-color:#654a83;background:#171322}
+.watch-shell{max-width:1100px;margin:auto;padding:30px 6%;color:white}
+.watch-shell h1{font-size:32px;margin:20px 0}
+.watch-shell h1 em{color:#a855ff;font-style:normal;text-shadow:0 0 15px #a855ff}
+.watch-meta{margin-top:25px;padding:20px;background:#11111e;border:1px solid #39304d;border-radius:12px}
+#watchEpisodeList{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}
+.watch-episode-item{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:13px;background:#1b1729;color:white;border:1px solid #7543aa;border-radius:7px;cursor:pointer}
+.watch-episode-item.active{border-color:#00c8e8;background:#102631;box-shadow:0 0 18px #00c8e822}
+.fullscreen-btn{position:absolute;top:12px;right:12px;z-index:3;padding:8px 11px;color:#fff;background:#171020dd;border:1px solid #a77aff;border-radius:6px;font-size:9px;font-weight:700;letter-spacing:.7px;cursor:pointer}
+.episode-navigation{display:flex;justify-content:space-between;gap:12px;margin:18px 0}
+.episode-navigation button{min-width:120px;padding:11px 15px;color:#e6d8ff;background:#211a32;border:1px solid #7543aa;border-radius:7px;font-size:9px;font-weight:700;letter-spacing:.7px;cursor:pointer}
+.episode-navigation button:disabled{opacity:.35;cursor:not-allowed}
+footer{border-color:#ffffff17;background:#080812}
+.mobile-bottom-nav{display:none}
+.brand-emblem{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border:1px solid #b15cff;border-radius:13px;background:linear-gradient(145deg,#27133e,#101421 72%);box-shadow:0 0 18px #a855f755,inset 0 0 15px #20d9ef18;position:relative;overflow:hidden}
+.brand-emblem img{width:100%;height:100%;object-fit:cover;display:block}
+.poster-dragon,.detail-poster.poster-dragon{background-image:linear-gradient(0deg,#08091022,#08091008),url("assets/dragon-ball.jpg");background-size:cover;background-position:center 24%}
+.poster-naruto,.detail-poster.poster-naruto{background-image:linear-gradient(0deg,#08091022,#08091008),url("assets/naruto.webp");background-size:cover;background-position:center 20%}
+.poster-piece,.detail-poster.poster-piece{background-image:linear-gradient(0deg,#08091022,#08091008),url("assets/one-piece.webp");background-size:cover;background-position:center}
+.poster-titan,.detail-poster.poster-titan{background-image:linear-gradient(0deg,#08091022,#08091008),url("assets/attack-on-titan.jpg");background-size:cover;background-position:center 20%}
+.poster-symbol,.detail-poster span{display:none!important}
+.detail-poster{background-size:cover!important;background-position:center 20%!important}
+
+/* Episode descriptions & detail system for all 153 Dragon Ball episodes */
+.episode-summary {
+  margin: 4px 0 0;
+  color: #a6a3b8;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.episode-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.episode-info-btn {
+  background: #171526;
+  border: 1px solid #4c3b6b;
+  color: #c8b5f5;
+  border-radius: 5px;
+  padding: 6px 8px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .7px;
+  cursor: pointer;
+}
+.episode-info-btn:hover {
+  border-color: #20d9ef;
+  color: #e6fbff;
+}
+.episode-row.active-episode {
+  border-color: #20d9ef;
+  background: #121c2a;
+}
+.episode-detail-panel {
+  margin: 14px 0 18px;
+  padding: 18px;
+  background: linear-gradient(145deg, #181528, #0e0d18);
+  border: 1px solid #9b55ff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px #0008;
+}
+.episode-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.episode-detail-badge {
+  display: inline-block;
+  font: 700 8px Orbitron, sans-serif;
+  letter-spacing: 1.4px;
+  color: #20d9ef;
+}
+.episode-detail-head h4 {
+  margin: 6px 0 0;
+  font: 700 16px Orbitron, sans-serif;
+  color: #f6f6fb;
+}
+.episode-detail-close {
+  background: #1d192e;
+  border: 1px solid #4a3b68;
+  color: #d7c7fa;
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+}
+.episode-detail-desc {
+  margin: 12px 0 14px;
+  color: #c3c0d4;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.episode-detail-actions {
+  display: flex;
+  gap: 10px;
+}
+.watch-episode-summary {
+  margin: 10px 0 14px;
+  color: #c2bfd4;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media(max-width:760px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+  .topbar{height:auto;min-height:62px;padding:8px 12px;display:grid;grid-template-columns:minmax(0,auto) minmax(70px,1fr) 32px;align-items:center;gap:8px}
+  .brand-emblem{width:36px;height:36px;flex:0 0 36px}
+  .brand-wordmark{font-size:9px;letter-spacing:.5px;white-space:nowrap}
+  .brand-wordmark small{font-size:5px;letter-spacing:.7px;white-space:nowrap}
+  .desktop-nav{display:none!important}
+  .search input{width:100%;font-size:10px}
+  .search kbd{display:none}
+  .profile-button{width:31px;height:31px;flex:0 0 31px}
+  .hero{min-height:420px;padding:44px 18px 54px}
+  .hero h1{font-size:clamp(31px,9vw,42px);line-height:1.12;letter-spacing:-1.5px}
+  .hero-art{right:-175px;top:68%;width:290px;height:290px;opacity:.32}
+  .section{padding:26px 14px 34px}
+  .anime-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 11px}
+  .poster{height:auto;aspect-ratio:3/4}
+  .section-note{display:none!important}
+  .mobile-bottom-nav{display:flex!important;position:fixed;left:0;right:0;bottom:0;width:100%;height:calc(62px + env(safe-area-inset-bottom));padding:7px 8px env(safe-area-inset-bottom);justify-content:space-around;align-items:center;background:rgba(11,10,21,.97);border-top:1px solid #9b70ef55;backdrop-filter:blur(18px);z-index:100}
+  .mobile-bottom-nav a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:19px}
+  .mobile-bottom-nav a small{font-size:9px}
+  .detail-layout{grid-template-columns:minmax(0,1fr);gap:20px}
+  .detail-poster{width:min(100%,220px);height:auto;aspect-ratio:3/4;margin:auto}
+  .season-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .episode-list,#watchEpisodeList{grid-template-columns:minmax(0,1fr)}
+}
+
+
+/* Admin-managed episode shelf */
+.admin-episode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.admin-episode-card{display:flex;gap:12px;min-width:0;padding:12px;background:#141321;border:1px solid #ffffff20;border-radius:12px}
+.admin-episode-thumb{width:88px;flex:0 0 88px;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:#211a32}
+.admin-episode-card h3{margin:3px 0 6px;font-size:13px;line-height:1.4}
+.admin-episode-card p{margin:0;color:#aaa7bb;font-size:10px;line-height:1.6}
+.admin-episode-card .admin-episode-meta{color:#20d9ef;font-size:8px;letter-spacing:1px}
+.admin-episode-card a{display:inline-block;margin-top:9px;color:#cdaaff;font-size:9px;font-weight:700}
+.admin-page{min-height:100vh;padding:28px 16px 60px;background:radial-gradient(ellipse at 50% 0,#32144b 0,transparent 45%),#090812}
+.admin-wrap{width:min(920px,100%);margin:0 auto}
+.admin-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.admin-header h1{font:800 clamp(20px,5vw,30px) Orbitron,sans-serif;margin:0}
+.admin-header p{margin:7px 0 0;color:#aaa7bb;font-size:11px}
+.admin-panel{padding:20px;background:#141321;border:1px solid #8052a755;border-radius:16px;box-shadow:0 18px 55px #0007;margin-bottom:18px}
+.admin-panel h2{font:700 15px Orbitron;margin:0 0 16px}
+.admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.admin-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.admin-field.full{grid-column:1/-1}
+.admin-field label{font-size:10px;color:#c8b8e8;font-weight:700;letter-spacing:.5px}
+.admin-field input,.admin-field textarea,.admin-field select{width:100%;min-width:0;padding:12px;border-radius:8px;border:1px solid #514267;background:#0d0c17;color:#f7f2ff;outline:none;font:12px Inter,Arial,sans-serif}
+.admin-field textarea{min-height:86px;resize:vertical;line-height:1.5}
+.admin-field input:focus,.admin-field textarea:focus,.admin-field select:focus{border-color:#20d9ef;box-shadow:0 0 0 3px #20d9ef18}
+.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.admin-btn{border:1px solid #8052a7;background:#211a32;color:#eee4ff;border-radius:8px;padding:11px 15px;font-size:10px;font-weight:800;letter-spacing:.5px;cursor:pointer}
+.admin-btn.primary{background:linear-gradient(100deg,#922bdf,#00aebe);border-color:#b78bff;color:#fff}
+.admin-btn.danger{border-color:#a64b62;color:#ffb8c5}
+.admin-btn:disabled{opacity:.45;cursor:not-allowed}
+.admin-status{padding:11px 13px;margin:12px 0;border-radius:8px;background:#0d2025;border:1px solid #23616a;color:#b9f7f5;font-size:11px;line-height:1.5}
+.admin-status.error{background:#29131c;border-color:#8a4057;color:#ffc1ce}
+.admin-login{max-width:430px;margin:10vh auto}
+.admin-episode-list{display:grid;gap:10px}
+.admin-list-row{display:flex;align-items:center;gap:12px;padding:12px;background:#0f0e19;border:1px solid #ffffff18;border-radius:10px}
+.admin-list-copy{flex:1;min-width:0}
+.admin-list-copy strong{display:block;font-size:12px;overflow-wrap:anywhere}
+.admin-list-copy small{display:block;margin-top:5px;color:#aaa7bb;font-size:9px}
+.admin-list-actions{display:flex;gap:6px;flex-wrap:wrap}
+.admin-empty{color:#aaa7bb;font-size:11px;padding:12px 0}
+.admin-top-link{color:#c8aaff;font-size:10px}
+@media(max-width:760px){
+ .admin-episode-grid{grid-template-columns:1fr}
+ .admin-page{padding:18px 12px 40px}
+ .admin-panel{padding:15px}
+ .admin-form-grid{grid-template-columns:1fr}
+ .admin-field.full{grid-column:auto}
+ .admin-header{align-items:flex-start}
+ .admin-list-row{align-items:flex-start;flex-direction:column}
+ .admin-list-actions{width:100%}
+ .admin-list-actions .admin-btn{flex:1}
+}

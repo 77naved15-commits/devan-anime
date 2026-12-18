@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090812">
+  <title>DEVAN ANIME | Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page">
+  <main class="admin-wrap">
+    <header class="admin-header">
+      <div>
+        <h1>DEVAN <span style="color:#bd82ff">ADMIN</span></h1>
+        <p>Manage published anime episodes</p>
+      </div>
+      <a class="admin-top-link" href="index.html">← VIEW WEBSITE</a>
+    </header>
+
+    <section class="admin-panel admin-login" id="loginPanel">
+      <h2>ADMIN LOGIN</h2>
+      <form id="loginForm">
+        <div class="admin-field">
+          <label for="adminPassword">ADMIN PASSWORD</label>
+          <input id="adminPassword" type="password" autocomplete="current-password" required maxlength="200" placeholder="Enter your admin password">
+        </div>
+        <div class="admin-actions"><button class="admin-btn primary" type="submit">SECURE LOGIN</button></div>
+      </form>
+      <p class="admin-status" id="loginStatus" hidden aria-live="polite"></p>
+    </section>
+
+    <section id="dashboard" hidden>
+      <section class="admin-panel">
+        <div class="admin-header">
+          <div><h2 id="formHeading">ADD NEW EPISODE</h2><p>Fill the details and publish it to the website.</p></div>
+          <button class="admin-btn" id="logoutBtn" type="button">LOG OUT</button>
+        </div>
+        <form id="episodeForm">
+          <div class="admin-form-grid">
+            <div class="admin-field">
+              <label for="animeId">ANIME</label>
+              <select id="animeId" required>
+                <option value="dragon-ball">Dragon Ball</option>
+                <option value="naruto">Naruto</option>
+                <option value="one-piece">One Piece</option>
+                <option value="attack-on-titan">Attack on Titan</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="episodeNumber">EPISODE NUMBER</label>
+              <input id="episodeNumber" type="number" min="1" max="99999" required placeholder="e.g. 154">
+            </div>
+            <div class="admin-field full">
+              <label for="episodeTitle">EPISODE TITLE</label>
+              <input id="episodeTitle" maxlength="180" required placeholder="Enter episode title">
+            </div>
+            <div class="admin-field full">
+              <label for="episodeDescription">DESCRIPTION</label>
+              <textarea id="episodeDescription" maxlength="2000" placeholder="Short episode summary (optional)"></textarea>
+            </div>
+            <div class="admin-field full">
+              <label for="thumbnailUrl">THUMBNAIL IMAGE URL (HTTPS)</label>
+              <input id="thumbnailUrl" type="url" placeholder="https://example.com/thumbnail.jpg">
+            </div>
+            <div class="admin-field full">
+              <label for="videoUrl">AUTHORIZED VIDEO URL (HTTPS)</label>
+              <input id="videoUrl" type="url" placeholder="Paste a video URL you own or are authorized to use">
+            </div>
+            <div class="admin-field">
+              <label for="episodeStatus">VISIBILITY</label>
+              <select id="episodeStatus"><option value="published">Published</option><option value="draft">Draft</option></select>
+            </div>
+          </div>
+          <div class="admin-actions">
+            <button class="admin-btn primary" id="saveEpisodeBtn" type="submit">＋ SAVE EPISODE</button>
+            <button class="admin-btn" id="cancelEditBtn" type="button" hidden>CANCEL EDIT</button>
+          </div>
+        </form>
+        <p class="admin-status" id="formStatus" hidden aria-live="polite"></p>
+      </section>
+
+      <section class="admin-panel">
+        <div class="admin-header">
+          <div><h2>EPISODE LIBRARY</h2><p id="episodeTotal">Loading episodes…</p></div>
+          <button class="admin-btn" id="refreshBtn" type="button">REFRESH</button>
+        </div>
+        <div class="admin-episode-list" id="adminEpisodeList"><p class="admin-empty">Loading…</p></div>
+      </section>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
