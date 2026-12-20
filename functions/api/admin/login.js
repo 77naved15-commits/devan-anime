@@ -1,36 +1,23 @@
+import { COOKIE_NAME, SESSION_SECONDS, createSession, json } from "./_auth.js";
+
 export async function onRequestPost({ request, env }) {
   try {
     const { password } = await request.json();
 
-    if (!password || password !== env.ADMIN_PASSWORD) {
-      return Response.json(
-        { success: false, message: "Invalid password" },
-        { status: 401 }
-      );
+    if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET) {
+      return json({ error: "Server is not configured." }, 500);
     }
 
-    const session = crypto.randomUUID();
+    if (!password || password !== env.ADMIN_PASSWORD) {
+      return json({ error: "Invalid password" }, 401);
+    }
 
-    await env.DB.prepare(
-      "CREATE TABLE IF NOT EXISTS admin_sessions (id TEXT PRIMARY KEY, created_at TEXT DEFAULT CURRENT_TIMESTAMP)"
-    ).run();
+    const token = await createSession(env.SESSION_SECRET);
 
-    await env.DB.prepare(
-      "INSERT INTO admin_sessions (id) VALUES (?)"
-    ).bind(session).run();
-
-    return Response.json(
-      { success: true },
-      {
-        headers: {
-          "Set-Cookie": `admin_session=${session}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=86400`
-        }
-      }
-    );
+    return json({ success: true }, 200, {
+      "Set-Cookie": `${COOKIE_NAME}=${token}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${SESSION_SECONDS}`
+    });
   } catch (error) {
-    return Response.json(
-      { success: false, message: "Server error" },
-      { status: 500 }
-    );
+    return json({ error: "Server error" }, 500);
   }
 }
