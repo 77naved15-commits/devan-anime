@@ -265,3 +265,16 @@ footer{border-color:#ffffff17;background:#080812}
   .anime-card strong{font-size:13px;line-height:1.35}
   .anime-card small{font-size:9px;min-height:34px}
 }
+/* Expanded Devan Anime catalogue cards */
+.poster-extra{background-color:#171329;background-size:cover;background-position:center}
+.poster-extra .poster-symbol{display:block!important;font:800 clamp(34px,6vw,72px) Orbitron,Inter,sans-serif;color:#fff;text-align:center;text-shadow:0 4px 28px #000,0 0 25px #fff8;max-width:90%;overflow-wrap:anywhere}
+.poster-extra .poster-tag{font-size:7px;max-width:calc(100% - 20px)}
+.anime-card[hidden]{display:none!important}
+.anime-card small{line-height:1.45;min-height:28px}
+#animeGrid{align-items:start}
+@media(max-width:760px){
+  .poster-extra .poster-symbol{font-size:clamp(28px,9vw,48px)}
+  .poster-extra .poster-tag{font-size:6px;letter-spacing:.7px}
+  .anime-card strong{font-size:13px;line-height:1.35}
+  .anime-card small{font-size:9px;min-height:34px}
+}
