@@ -29,6 +29,77 @@ const descriptions = {
   }
 };
 
+
+// Devan Anime expanded catalogue: anime, cartoons and animated movies.
+// Catalogue entries are discovery metadata only; no copyrighted streams are embedded.
+const expandedCatalogue = [
+  ["demon-slayer","Demon Slayer","ACTION · FANTASY","Tanjiro's journey to protect his sister leads him into a dangerous world of demons and sword fighters.","A dark fantasy adventure about courage, family and the fight against demons.","鬼","Action Fantasy"],
+  ["jujutsu-kaisen","Jujutsu Kaisen","ACTION · SUPERNATURAL","Yuji Itadori enters the world of cursed spirits and jujutsu sorcerers.","Supernatural action, teamwork and dangerous curses.","呪","Action Fantasy"],
+  ["death-note","Death Note","MYSTERY · THRILLER","A mysterious notebook gives its owner the power to decide who lives and dies.","A psychological battle of ideals, secrets and strategy.","L","Drama Mystery"],
+  ["my-hero-academia","My Hero Academia","ACTION · SUPERHERO","A determined boy pursues his dream of becoming a hero in a world of superpowers.","A superhero school story about effort, courage and responsibility.","PLUS","Action Adventure"],
+  ["bleach","Bleach","ACTION · SUPERNATURAL","Ichigo Kurosaki gains the powers of a Soul Reaper and protects the living world.","A supernatural action series filled with battles and spirits.","斬","Action Fantasy"],
+  ["hunter-x-hunter","Hunter x Hunter","ADVENTURE · FANTASY","Gon sets out on a journey to become a Hunter and find his father.","A richly imagined adventure about friendship and discovery.","H×H","Adventure Fantasy"],
+  ["spy-x-family","Spy x Family","COMEDY · ACTION","A spy, an assassin and a telepath form an unusual family while hiding their secrets.","A playful mix of family comedy, action and heart.","家","Comedy Action"],
+  ["tokyo-ghoul","Tokyo Ghoul","DARK · SUPERNATURAL","A college student struggles with a new identity after a life-changing encounter.","A dark supernatural story about identity and survival.","喰","Drama Fantasy"],
+  ["pokemon","Pokémon","ADVENTURE · FAMILY","Trainers travel with their Pokémon, build friendships and take on new challenges.","A long-running family adventure across many regions.","PK","Adventure Family"],
+  ["beyblade","Beyblade","ACTION · SPORTS","Bladers train, compete and build rivalries in high-energy spinning-top battles.","Competitive battles, teamwork and determination.","鋼","Action Sports"],
+  ["doraemon","Doraemon","COMEDY · FAMILY","A robot cat from the future helps Nobita with futuristic gadgets and unexpected lessons.","A beloved comedy about friendship and everyday adventures.","猫","Comedy Family"],
+  ["shin-chan","Crayon Shin-chan","COMEDY · FAMILY","Shin-chan turns ordinary family life into hilarious mischief.","A light-hearted slice-of-life comedy.","し","Comedy Family"],
+  ["ninja-hattori","Ninja Hattori","COMEDY · FAMILY","A young ninja moves in with Kenichi and brings ninja skills into daily life.","A cheerful family cartoon about friendship and fun.","忍","Comedy Family"],
+  ["ben-10","Ben 10","ACTION · SCI-FI","Ben discovers the Omnitrix and transforms into powerful alien heroes.","A sci-fi action adventure about responsibility and growing up.","10","Action Sci-Fi"],
+  ["tom-and-jerry","Tom and Jerry","COMEDY · CLASSIC","A clever cat and a quick-witted mouse turn every chase into comic chaos.","Classic slapstick comedy with timeless characters.","T&J","Comedy Classic"],
+  ["oggy-and-the-cockroaches","Oggy and the Cockroaches","COMEDY · FAMILY","Oggy tries to enjoy a peaceful life while three mischievous cockroaches cause trouble.","Fast-paced visual comedy and chaotic fun.","O","Comedy Family"],
+  ["courage-the-cowardly-dog","Courage the Cowardly Dog","COMEDY · MYSTERY","A nervous little dog protects his owners from strange happenings in the middle of nowhere.","A quirky blend of spooky mystery and comedy.","C","Comedy Mystery"],
+  ["spongebob-squarepants","SpongeBob SquarePants","COMEDY · FAMILY","SpongeBob and his friends find big laughs in the underwater town of Bikini Bottom.","An energetic comedy about friendship and silly adventures.","SB","Comedy Family"],
+  ["adventure-time","Adventure Time","FANTASY · ADVENTURE","Finn and Jake explore the Land of Ooo and meet its unforgettable inhabitants.","A colourful fantasy journey full of imagination.","AT","Adventure Fantasy"],
+  ["gravity-falls","Gravity Falls","MYSTERY · COMEDY","Twins Dipper and Mabel uncover strange secrets during a summer in Gravity Falls.","A mystery-comedy adventure packed with puzzles and surprises.","GF","Mystery Comedy"],
+  ["avatar-the-last-airbender","Avatar: The Last Airbender","FANTASY · ADVENTURE","A young Avatar must master the elements and help restore balance to the world.","An acclaimed fantasy adventure about balance and friendship.","A","Adventure Fantasy"],
+  ["kung-fu-panda","Kung Fu Panda","ANIMATED MOVIE · COMEDY","Po discovers that an unlikely hero can rise to an extraordinary challenge.","A martial-arts comedy adventure about believing in yourself.","🐼","Movie Comedy"],
+  ["spider-man-into-the-spider-verse","Spider-Man: Into the Spider-Verse","ANIMATED MOVIE · ACTION","Miles Morales discovers what it means to become Spider-Man.","A stylish animated superhero adventure.","SP","Movie Action"],
+  ["the-lion-king","The Lion King","ANIMATED MOVIE · FAMILY","Simba's journey takes him from a young cub to the leader he is meant to be.","An animated coming-of-age story about family and courage.","LK","Movie Family"],
+  ["how-to-train-your-dragon","How to Train Your Dragon","ANIMATED MOVIE · ADVENTURE","A young Viking forms an unexpected bond with a dragon.","A heartfelt adventure about trust and friendship.","HT","Movie Adventure"],
+  ["your-name","Your Name","ANIMATED MOVIE · ROMANCE","Two teenagers find their lives mysteriously connected across distance and time.","A moving animated fantasy romance.","君","Movie Romance"],
+  ["spirited-away","Spirited Away","ANIMATED MOVIE · FANTASY","A young girl enters a mysterious spirit world and searches for a way home.","A celebrated animated fantasy journey.","千","Movie Fantasy"],
+  ["wall-e","WALL-E","ANIMATED MOVIE · SCI-FI","A small robot's lonely routine changes when he meets another visitor from space.","A thoughtful animated science-fiction story.","W","Movie Sci-Fi"]
+];
+const posterPalettes = [
+  "radial-gradient(circle at 50% 35%,#ffb34d,#a52d35 48%,#171020 88%)",
+  "radial-gradient(circle at 50% 35%,#f5a34a,#b44b21 48%,#171020 88%)",
+  "radial-gradient(circle at 50% 35%,#b6a5ff,#4d368e 48%,#111020 88%)",
+  "radial-gradient(circle at 50% 35%,#65d8ff,#245a9c 48%,#111020 88%)",
+  "radial-gradient(circle at 50% 35%,#f6d46b,#a84a3b 48%,#171020 88%)",
+  "radial-gradient(circle at 50% 35%,#75d6ad,#246b67 48%,#101b22 88%)"
+];
+expandedCatalogue.forEach(([id,title,genre,description,about,symbol,genres], index) => {
+  descriptions[id] = {
+    title, genre, description, about, symbol,
+    posterClass: "poster-extra",
+    posterStyle: posterPalettes[index % posterPalettes.length],
+    mediaType: genre.includes("ANIMATED MOVIE") ? "ANIMATED MOVIE" :
+      (["pokemon","beyblade","doraemon","shin-chan","ninja-hattori","ben-10","tom-and-jerry","oggy-and-the-cockroaches","courage-the-cowardly-dog","spongebob-squarepants","adventure-time","gravity-falls","avatar-the-last-airbender"].includes(id) ? "CARTOON" : "ANIME"),
+    filterGenres: genres
+  };
+});
+function addExpandedCatalogueCards() {
+  const grid = document.getElementById("animeGrid");
+  if (!grid) return;
+  expandedCatalogue.forEach(([id,title,genre,description,about,symbol,genres], index) => {
+    if (grid.querySelector(`[data-id="${id}"]`)) return;
+    const item = descriptions[id];
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "anime-card";
+    card.dataset.id = id;
+    card.dataset.title = title;
+    card.dataset.genre = `${genres} ${item.mediaType}`;
+    card.innerHTML = `<div class="poster poster-extra" style="background:${item.posterStyle}">
+      <span class="poster-symbol">${symbol}</span><span class="poster-tag">${item.mediaType}</span>
+    </div><span class="card-meta">${genre}</span><strong>${title}</strong><small>${description}</small>`;
+    card.addEventListener("click", () => openDetail(id));
+    grid.appendChild(card);
+  });
+}
+
 const dragonBallEpisodesData = {
   "1": {
     "title": "The Secret of the Dragon Balls",
@@ -1004,6 +1075,21 @@ const detailView = document.getElementById("detailView");
 const watchView = document.getElementById("watchView");
 const toast = document.getElementById("toast");
 const animeVideo = document.getElementById("animeVideo");
+addExpandedCatalogueCards();
+const genreRow = document.getElementById("genres");
+if (genreRow) {
+  [["CARTOON","Cartoons"],["ANIMATED","Animated Movies"]].forEach(([key,label]) => {
+    if (genreRow.querySelector(`[data-genre="${key}"]`)) return;
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "genre";
+    chip.dataset.genre = key;
+    chip.textContent = label;
+    genreRow.appendChild(chip);
+  });
+}
+const exploreHeading = document.querySelector("#discover .section-heading h2");
+if (exploreHeading) exploreHeading.innerHTML = 'Explore <em>Everything</em>';
 
 function showToast(message) {
   if (!toast) return;
@@ -1077,6 +1163,8 @@ function openDetail(id, addHistory = true) {
   document.getElementById("detailSymbol").textContent = item.symbol;
   document.getElementById("detailDescription").textContent = item.description;
   document.getElementById("detailAbout").textContent = item.about;
+  const detailEyebrow = document.getElementById("detailEyebrow");
+  if (detailEyebrow) detailEyebrow.textContent = item.mediaType || "FEATURED ANIME";
 
   const episodeSection = document.getElementById("dragonBallEpisodes");
   if (episodeSection) episodeSection.hidden = id !== "dragon-ball";
@@ -1090,9 +1178,10 @@ function openDetail(id, addHistory = true) {
   const poster = document.getElementById("detailPoster");
   if (poster) {
     poster.className = "detail-poster " +
-      (id === "naruto" ? "poster-naruto" :
+      (item.posterClass || (id === "naruto" ? "poster-naruto" :
        id === "one-piece" ? "poster-piece" :
-       id === "attack-on-titan" ? "poster-titan" : "poster-dragon");
+       id === "attack-on-titan" ? "poster-titan" : "poster-dragon"));
+    poster.style.background = item.posterStyle || "";
   }
 
   const saveBtn = document.getElementById("saveBtn");
@@ -1374,7 +1463,16 @@ document.querySelectorAll("#footerHome").forEach(footerHome => {
 });
 
 const watchBtn = document.getElementById("watchBtn");
-if (watchBtn) watchBtn.addEventListener("click", () => openWatchPage(1));
+if (watchBtn) watchBtn.addEventListener("click", () => {
+  const current = Object.entries(descriptions).find(([, item]) =>
+    document.getElementById("detailTitle")?.textContent === item.title
+  );
+  if (current?.[0] === "dragon-ball") {
+    openWatchPage(1);
+  } else {
+    showToast("Authorized viewing links are not added for this title yet.");
+  }
+});
 
 const saveBtn = document.getElementById("saveBtn");
 if (saveBtn) saveBtn.addEventListener("click", () => {
