@@ -62,6 +62,1064 @@ const expandedCatalogue = [
   ["spirited-away","Spirited Away","ANIMATED MOVIE · FANTASY","A young girl enters a mysterious spirit world and searches for a way home.","A celebrated animated fantasy journey.","千","Movie Fantasy"],
   ["wall-e","WALL-E","ANIMATED MOVIE · SCI-FI","A small robot's lonely routine changes when he meets another visitor from space.","A thoughtful animated science-fiction story.","W","Movie Sci-Fi"]
 ];
+
+
+// Phase 2: 100 additional titles (discovery metadata only; no video streams).
+const phaseTwoCatalogue = [
+  [
+    "fullmetal-alchemist-brotherhood",
+    "Fullmetal Alchemist: Brotherhood",
+    "ACTION · FANTASY",
+    "Two brothers search for the Philosopher’s Stone after a forbidden alchemy ritual changes their lives.",
+    "A fantasy adventure about sacrifice, family and the consequences of ambition.",
+    "鋼",
+    "Action Fantasy",
+    "ANIME"
+  ],
+  [
+    "one-punch-man",
+    "One Punch Man",
+    "ACTION · COMEDY",
+    "A hero who defeats enemies with one punch searches for a worthy challenge.",
+    "Superhero action balanced with sharp comedy.",
+    "OPM",
+    "Action Comedy",
+    "ANIME"
+  ],
+  [
+    "black-clover",
+    "Black Clover",
+    "ACTION · FANTASY",
+    "Asta pursues the dream of becoming Wizard King in a world ruled by magic.",
+    "A spirited fantasy journey about persistence and rivalry.",
+    "BC",
+    "Action Fantasy",
+    "ANIME"
+  ],
+  [
+    "chainsaw-man",
+    "Chainsaw Man",
+    "ACTION · DARK FANTASY",
+    "Denji’s life changes when he becomes connected to a powerful devil.",
+    "A dark, unpredictable supernatural action story.",
+    "CSM",
+    "Action Fantasy",
+    "ANIME"
+  ],
+  [
+    "solo-leveling",
+    "Solo Leveling",
+    "ACTION · FANTASY",
+    "A low-ranked hunter receives a mysterious system that lets him grow stronger.",
+    "A progression fantasy filled with dungeons and high-stakes battles.",
+    "SL",
+    "Action Fantasy",
+    "ANIME"
+  ],
+  [
+    "tokyo-revengers",
+    "Tokyo Revengers",
+    "ACTION · DRAMA",
+    "A man travels into the past and tries to change the fate of people he cares about.",
+    "A time-travel drama about loyalty, friendship and difficult choices.",
+    "TR",
+    "Action Drama",
+    "ANIME"
+  ],
+  [
+    "haikyu",
+    "Haikyu!!",
+    "SPORTS · COMEDY",
+    "A determined volleyball player aims to reach the top despite his height.",
+    "An energetic sports story about teamwork and growth.",
+    "HQ",
+    "Sports Comedy",
+    "ANIME"
+  ],
+  [
+    "blue-lock",
+    "Blue Lock",
+    "SPORTS · DRAMA",
+    "Strikers compete in an intense program designed to create the ultimate forward.",
+    "A competitive football story about ambition and self-belief.",
+    "BL",
+    "Sports Drama",
+    "ANIME"
+  ],
+  [
+    "dr-stone",
+    "Dr. Stone",
+    "ADVENTURE · SCI-FI",
+    "A brilliant young scientist works to rebuild civilisation after humanity is mysteriously petrified.",
+    "Science, discovery and adventure combine in a post-apocalyptic world.",
+    "石",
+    "Adventure Sci-Fi",
+    "ANIME"
+  ],
+  [
+    "steins-gate",
+    "Steins;Gate",
+    "SCI-FI · THRILLER",
+    "A group of friends discover a way to send messages into the past.",
+    "A suspenseful science-fiction story about time and consequence.",
+    "SG",
+    "Sci-Fi Mystery",
+    "ANIME"
+  ],
+  [
+    "code-geass",
+    "Code Geass",
+    "ACTION · MECHA",
+    "An exiled prince gains a power that could reshape an empire.",
+    "A strategic mecha drama about rebellion and responsibility.",
+    "CG",
+    "Action Sci-Fi",
+    "ANIME"
+  ],
+  [
+    "neon-genesis-evangelion",
+    "Neon Genesis Evangelion",
+    "SCI-FI · MECHA",
+    "Young pilots defend humanity while confronting mysteries and personal struggles.",
+    "A landmark psychological science-fiction and mecha story.",
+    "EVA",
+    "Sci-Fi Drama",
+    "ANIME"
+  ],
+  [
+    "cowboy-bebop",
+    "Cowboy Bebop",
+    "SCI-FI · ADVENTURE",
+    "A crew of bounty hunters travels through space chasing dangerous fugitives.",
+    "A stylish space-western adventure with music and mystery.",
+    "CB",
+    "Sci-Fi Adventure",
+    "ANIME"
+  ],
+  [
+    "vinland-saga",
+    "Vinland Saga",
+    "ACTION · HISTORICAL",
+    "A young warrior is drawn into a harsh world of conflict and revenge.",
+    "A historical drama exploring violence, purpose and redemption.",
+    "VS",
+    "Action Drama",
+    "ANIME"
+  ],
+  [
+    "the-seven-deadly-sins",
+    "The Seven Deadly Sins",
+    "ACTION · FANTASY",
+    "A princess seeks legendary knights to help save her kingdom.",
+    "A fantasy quest filled with magic, friendship and battles.",
+    "七",
+    "Action Fantasy",
+    "ANIME"
+  ],
+  [
+    "fairy-tail",
+    "Fairy Tail",
+    "ACTION · FANTASY",
+    "Wizards from a lively guild take on missions and protect their friends.",
+    "A long-running fantasy adventure about guild bonds and teamwork.",
+    "FT",
+    "Action Fantasy",
+    "ANIME"
+  ],
+  [
+    "mob-psycho-100",
+    "Mob Psycho 100",
+    "ACTION · COMEDY",
+    "A powerful psychic tries to live a balanced life and understand his emotions.",
+    "A heartfelt supernatural comedy about growing as a person.",
+    "MP",
+    "Action Comedy",
+    "ANIME"
+  ],
+  [
+    "assassination-classroom",
+    "Assassination Classroom",
+    "COMEDY · ACTION",
+    "A class is given an extraordinary mission involving their unusual teacher.",
+    "A school comedy with action, friendship and emotional moments.",
+    "暗",
+    "Comedy Action",
+    "ANIME"
+  ],
+  [
+    "the-promised-neverland",
+    "The Promised Neverland",
+    "MYSTERY · THRILLER",
+    "Children uncover a disturbing secret about the home they love.",
+    "A tense mystery about courage, escape and trust.",
+    "PN",
+    "Mystery Thriller",
+    "ANIME"
+  ],
+  [
+    "parasyte-the-maxim",
+    "Parasyte: The Maxim",
+    "HORROR · SCI-FI",
+    "A teenager shares his body with an alien organism and faces a changing world.",
+    "A science-fiction horror story about humanity and survival.",
+    "寄",
+    "Horror Sci-Fi",
+    "ANIME"
+  ],
+  [
+    "bungo-stray-dogs",
+    "Bungo Stray Dogs",
+    "ACTION · MYSTERY",
+    "Gifted detectives and criminal organisations clash in a city of supernatural abilities.",
+    "A stylish mystery-action series about unusual powers.",
+    "文",
+    "Action Mystery",
+    "ANIME"
+  ],
+  [
+    "fire-force",
+    "Fire Force",
+    "ACTION · SUPERNATURAL",
+    "A special fire brigade investigates mysterious human combustion incidents.",
+    "Supernatural action with firefighting teams and hidden mysteries.",
+    "炎",
+    "Action Fantasy",
+    "ANIME"
+  ],
+  [
+    "mushoku-tensei-jobless-reincarnation",
+    "Mushoku Tensei: Jobless Reincarnation",
+    "FANTASY · ADVENTURE",
+    "A second chance at life begins in a world of magic and adventure.",
+    "A character-driven fantasy journey through a new world.",
+    "MT",
+    "Fantasy Adventure",
+    "ANIME"
+  ],
+  [
+    "re-zero-starting-life-in-another-world",
+    "Re:Zero − Starting Life in Another World",
+    "FANTASY · THRILLER",
+    "A young man discovers that death sends him back to an earlier moment.",
+    "A suspenseful fantasy about resilience and difficult choices.",
+    "RZ",
+    "Fantasy Thriller",
+    "ANIME"
+  ],
+  [
+    "that-time-i-got-reincarnated-as-a-slime",
+    "That Time I Got Reincarnated as a Slime",
+    "FANTASY · ADVENTURE",
+    "A new life as a slime leads to building a community of monsters.",
+    "A light-hearted fantasy about friendship and creating a nation.",
+    "転",
+    "Fantasy Adventure",
+    "ANIME"
+  ],
+  [
+    "overlord",
+    "Overlord",
+    "FANTASY · ACTION",
+    "A player remains inside a game world as a powerful undead ruler.",
+    "A dark fantasy adventure about power and an unfamiliar world.",
+    "OL",
+    "Fantasy Action",
+    "ANIME"
+  ],
+  [
+    "kuroko-s-basketball",
+    "Kuroko’s Basketball",
+    "SPORTS · DRAMA",
+    "A talented basketball team works toward the national championship.",
+    "A fast-paced sports drama about teamwork and rivalry.",
+    "黒",
+    "Sports Drama",
+    "ANIME"
+  ],
+  [
+    "slam-dunk",
+    "Slam Dunk",
+    "SPORTS · COMEDY",
+    "A teenager discovers basketball and learns the value of teamwork.",
+    "A classic school sports comedy about growth and competition.",
+    "SD",
+    "Sports Comedy",
+    "ANIME"
+  ],
+  [
+    "your-lie-in-april",
+    "Your Lie in April",
+    "DRAMA · MUSIC",
+    "A young pianist rediscovers music after meeting a spirited violinist.",
+    "An emotional coming-of-age story about music and friendship.",
+    "四",
+    "Drama Music",
+    "ANIME"
+  ],
+  [
+    "violet-evergarden",
+    "Violet Evergarden",
+    "DRAMA · FANTASY",
+    "A former soldier learns to understand emotions through the letters she writes.",
+    "A moving story about healing, empathy and human connection.",
+    "VE",
+    "Drama Fantasy",
+    "ANIME"
+  ],
+  [
+    "frieren-beyond-journey-s-end",
+    "Frieren: Beyond Journey’s End",
+    "FANTASY · ADVENTURE",
+    "An elf mage reflects on time and friendship after a legendary quest ends.",
+    "A thoughtful fantasy journey about memory and connection.",
+    "葬",
+    "Fantasy Adventure",
+    "ANIME"
+  ],
+  [
+    "the-apothecary-diaries",
+    "The Apothecary Diaries",
+    "MYSTERY · DRAMA",
+    "A clever apothecary solves unusual mysteries inside an imperial palace.",
+    "A historical mystery with medicine, intrigue and sharp observation.",
+    "薬",
+    "Mystery Drama",
+    "ANIME"
+  ],
+  [
+    "spy-classroom",
+    "Spy Classroom",
+    "ACTION · MYSTERY",
+    "Young operatives train for dangerous missions that demand teamwork.",
+    "A spy adventure about trust, secrets and strategy.",
+    "SC",
+    "Action Mystery",
+    "ANIME"
+  ],
+  [
+    "noragami",
+    "Noragami",
+    "ACTION · SUPERNATURAL",
+    "A minor god takes odd jobs while seeking recognition and purpose.",
+    "A supernatural adventure about gods, spirits and friendship.",
+    "野",
+    "Action Fantasy",
+    "ANIME"
+  ],
+  [
+    "soul-eater",
+    "Soul Eater",
+    "ACTION · FANTASY",
+    "Students at a special academy train to collect souls and protect their world.",
+    "A stylised supernatural action adventure with a gothic edge.",
+    "SE",
+    "Action Fantasy",
+    "ANIME"
+  ],
+  [
+    "yu-yu-hakusho",
+    "Yu Yu Hakusho",
+    "ACTION · SUPERNATURAL",
+    "A teenage delinquent becomes a spirit detective after an unexpected event.",
+    "A classic supernatural tournament and adventure series.",
+    "幽",
+    "Action Fantasy",
+    "ANIME"
+  ],
+  [
+    "inuyasha",
+    "Inuyasha",
+    "FANTASY · ADVENTURE",
+    "A modern girl travels to a magical past and joins a quest for sacred jewel shards.",
+    "A fantasy adventure blending folklore, romance and action.",
+    "犬",
+    "Fantasy Romance",
+    "ANIME"
+  ],
+  [
+    "rurouni-kenshin",
+    "Rurouni Kenshin",
+    "ACTION · HISTORICAL",
+    "A wandering swordsman seeks peace while facing his violent past.",
+    "A historical action story about redemption and protecting others.",
+    "剣",
+    "Action Drama",
+    "ANIME"
+  ],
+  [
+    "hellsing-ultimate",
+    "Hellsing Ultimate",
+    "ACTION · HORROR",
+    "A secret organisation confronts supernatural threats with a powerful vampire.",
+    "A dark action-horror story for mature audiences.",
+    "H",
+    "Action Horror",
+    "ANIME"
+  ],
+  [
+    "made-in-abyss",
+    "Made in Abyss",
+    "ADVENTURE · FANTASY",
+    "Two young explorers descend into a mysterious and dangerous abyss.",
+    "A visually imaginative adventure with dark mysteries.",
+    "MA",
+    "Adventure Fantasy",
+    "ANIME"
+  ],
+  [
+    "erased",
+    "Erased",
+    "MYSTERY · THRILLER",
+    "A man is sent back to his childhood and tries to prevent a tragedy.",
+    "A suspenseful time-travel mystery about memory and courage.",
+    "ER",
+    "Mystery Thriller",
+    "ANIME"
+  ],
+  [
+    "psycho-pass",
+    "Psycho-Pass",
+    "SCI-FI · THRILLER",
+    "Future law officers investigate crime in a society monitored by a predictive system.",
+    "A cyberpunk thriller about justice, technology and freedom.",
+    "PP",
+    "Sci-Fi Thriller",
+    "ANIME"
+  ],
+  [
+    "trigun-stampede",
+    "Trigun Stampede",
+    "SCI-FI · ACTION",
+    "A kind-hearted gunman travels a harsh desert world with a huge bounty on his head.",
+    "A science-fiction western about pacifism and responsibility.",
+    "TS",
+    "Sci-Fi Action",
+    "ANIME"
+  ],
+  [
+    "the-rising-of-the-shield-hero",
+    "The Rising of the Shield Hero",
+    "FANTASY · ADVENTURE",
+    "A summoned hero must rebuild trust while defending a threatened world.",
+    "An isekai fantasy adventure about resilience and teamwork.",
+    "盾",
+    "Fantasy Adventure",
+    "ANIME"
+  ],
+  [
+    "classroom-of-the-elite",
+    "Classroom of the Elite",
+    "DRAMA · MYSTERY",
+    "Students compete in a school where strategy and performance decide their future.",
+    "A psychological school drama full of mind games.",
+    "COE",
+    "Drama Mystery",
+    "ANIME"
+  ],
+  [
+    "kaguya-sama-love-is-war",
+    "Kaguya-sama: Love Is War",
+    "ROMANCE · COMEDY",
+    "Two brilliant students turn their feelings into a hilarious battle of wits.",
+    "A romantic comedy built around clever schemes and school life.",
+    "恋",
+    "Romance Comedy",
+    "ANIME"
+  ],
+  [
+    "fruits-basket",
+    "Fruits Basket",
+    "ROMANCE · FANTASY",
+    "A kind-hearted student discovers a family secret tied to the zodiac.",
+    "A warm emotional fantasy about healing and belonging.",
+    "FB",
+    "Romance Fantasy",
+    "ANIME"
+  ],
+  [
+    "bocchi-the-rock",
+    "Bocchi the Rock!",
+    "COMEDY · MUSIC",
+    "A shy guitarist joins a band and tries to overcome her social anxiety.",
+    "A music comedy about friendship and finding confidence.",
+    "BR",
+    "Comedy Music",
+    "ANIME"
+  ],
+  [
+    "the-dangers-in-my-heart",
+    "The Dangers in My Heart",
+    "ROMANCE · COMEDY",
+    "Two classmates slowly discover an unexpected connection.",
+    "A gentle school romance about growing closer.",
+    "心",
+    "Romance Comedy",
+    "ANIME"
+  ],
+  [
+    "black-lagoon",
+    "Black Lagoon",
+    "ACTION · CRIME",
+    "A delivery crew navigates the dangerous underworld of a lawless port city.",
+    "A gritty action-crime adventure for mature audiences.",
+    "BLG",
+    "Action Drama",
+    "ANIME"
+  ],
+  [
+    "the-amazing-world-of-gumball",
+    "The Amazing World of Gumball",
+    "COMEDY · FAMILY",
+    "Gumball and Darwin find absurd adventures in the colourful town of Elmore.",
+    "A surreal family comedy with imaginative animation.",
+    "GW",
+    "Comedy Family",
+    "CARTOON"
+  ],
+  [
+    "teen-titans-go",
+    "Teen Titans Go!",
+    "ACTION · COMEDY",
+    "A team of young superheroes balance silly everyday life with hero work.",
+    "A playful superhero comedy.",
+    "TTG",
+    "Action Comedy",
+    "CARTOON"
+  ],
+  [
+    "teen-titans",
+    "Teen Titans",
+    "ACTION · SUPERHERO",
+    "A young superhero team protects their city and learns to work together.",
+    "An action-focused superhero adventure.",
+    "TT",
+    "Action Adventure",
+    "CARTOON"
+  ],
+  [
+    "the-powerpuff-girls",
+    "The Powerpuff Girls",
+    "ACTION · FAMILY",
+    "Three super-powered sisters protect Townsville from villains and chaos.",
+    "A colourful superhero cartoon about teamwork.",
+    "PPG",
+    "Action Family",
+    "CARTOON"
+  ],
+  [
+    "dexter-s-laboratory",
+    "Dexter’s Laboratory",
+    "COMEDY · SCI-FI",
+    "A young genius hides a secret laboratory from his curious sister.",
+    "A classic science-themed comedy.",
+    "DL",
+    "Comedy Sci-Fi",
+    "CARTOON"
+  ],
+  [
+    "ed-edd-n-eddy",
+    "Ed, Edd n Eddy",
+    "COMEDY · CLASSIC",
+    "Three friends invent schemes to earn money for their favourite treats.",
+    "A neighbourhood comedy full of mischief.",
+    "EEE",
+    "Comedy Classic",
+    "CARTOON"
+  ],
+  [
+    "courage-the-cowardly-dog-specials",
+    "Courage the Cowardly Dog: Specials",
+    "COMEDY · MYSTERY",
+    "Courage faces another set of strange happenings while protecting his family.",
+    "A spooky comedy collection.",
+    "C2",
+    "Comedy Mystery",
+    "CARTOON"
+  ],
+  [
+    "johnny-bravo",
+    "Johnny Bravo",
+    "COMEDY · CLASSIC",
+    "A confident but clueless character gets into ridiculous situations.",
+    "A classic slapstick comedy.",
+    "JB",
+    "Comedy Classic",
+    "CARTOON"
+  ],
+  [
+    "the-grim-adventures-of-billy-mandy",
+    "The Grim Adventures of Billy & Mandy",
+    "COMEDY · FANTASY",
+    "Two children make an unusual deal with the Grim Reaper.",
+    "A darkly comic fantasy cartoon.",
+    "BM",
+    "Comedy Fantasy",
+    "CARTOON"
+  ],
+  [
+    "regular-show",
+    "Regular Show",
+    "COMEDY · FANTASY",
+    "Two park groundskeepers turn ordinary chores into bizarre adventures.",
+    "An offbeat comedy about friendship and growing up.",
+    "RS",
+    "Comedy Fantasy",
+    "CARTOON"
+  ],
+  [
+    "the-looney-tunes-show",
+    "The Looney Tunes Show",
+    "COMEDY · CLASSIC",
+    "Iconic cartoon characters share everyday adventures and rivalries.",
+    "A modern take on classic animated comedy.",
+    "LT",
+    "Comedy Classic",
+    "CARTOON"
+  ],
+  [
+    "scooby-doo-where-are-you",
+    "Scooby-Doo, Where Are You!",
+    "MYSTERY · COMEDY",
+    "A mystery-solving gang investigates spooky cases with their talking dog.",
+    "A classic mystery comedy for the whole family.",
+    "SD",
+    "Mystery Family",
+    "CARTOON"
+  ],
+  [
+    "what-s-new-scooby-doo",
+    "What’s New, Scooby-Doo?",
+    "MYSTERY · ADVENTURE",
+    "The Mystery Inc. team travels to solve strange cases.",
+    "A fun mystery-adventure series.",
+    "WN",
+    "Mystery Adventure",
+    "CARTOON"
+  ],
+  [
+    "the-flintstones",
+    "The Flintstones",
+    "COMEDY · FAMILY",
+    "A modern-style family navigates life in a prehistoric town.",
+    "A classic family sitcom in animation form.",
+    "FF",
+    "Comedy Family",
+    "CARTOON"
+  ],
+  [
+    "the-jetsons",
+    "The Jetsons",
+    "COMEDY · SCI-FI",
+    "A family experiences everyday life in a futuristic city.",
+    "A classic retro-futuristic comedy.",
+    "JJ",
+    "Comedy Sci-Fi",
+    "CARTOON"
+  ],
+  [
+    "phineas-and-ferb",
+    "Phineas and Ferb",
+    "COMEDY · ADVENTURE",
+    "Two inventive stepbrothers build incredible projects during summer vacation.",
+    "A musical comedy about creativity and adventure.",
+    "PF",
+    "Comedy Adventure",
+    "CARTOON"
+  ],
+  [
+    "kim-possible",
+    "Kim Possible",
+    "ACTION · COMEDY",
+    "A teenage hero balances school life with missions to stop villains.",
+    "A spy-action comedy about courage and friendship.",
+    "KP",
+    "Action Comedy",
+    "CARTOON"
+  ],
+  [
+    "ducktales",
+    "DuckTales",
+    "ADVENTURE · FAMILY",
+    "A wealthy adventurer and his grandnephews search for treasure around the world.",
+    "A family adventure packed with discovery.",
+    "DT",
+    "Adventure Family",
+    "CARTOON"
+  ],
+  [
+    "the-owl-house",
+    "The Owl House",
+    "FANTASY · ADVENTURE",
+    "A human teenager discovers a magical realm and learns witchcraft.",
+    "A fantasy adventure about identity and found family.",
+    "OH",
+    "Fantasy Adventure",
+    "CARTOON"
+  ],
+  [
+    "amphibia",
+    "Amphibia",
+    "COMEDY · FANTASY",
+    "A girl finds herself in a world inhabited by talking amphibians.",
+    "A heartfelt fantasy comedy about friendship.",
+    "AM",
+    "Fantasy Comedy",
+    "CARTOON"
+  ],
+  [
+    "steven-universe",
+    "Steven Universe",
+    "FANTASY · MUSIC",
+    "A young boy learns about his powers alongside magical guardians.",
+    "A colourful story about empathy, identity and music.",
+    "SU",
+    "Fantasy Music",
+    "CARTOON"
+  ],
+  [
+    "we-bare-bears",
+    "We Bare Bears",
+    "COMEDY · FAMILY",
+    "Three bear brothers try to fit into modern human society.",
+    "A warm slice-of-life comedy about friendship.",
+    "WB",
+    "Comedy Family",
+    "CARTOON"
+  ],
+  [
+    "milo-murphy-s-law",
+    "Milo Murphy’s Law",
+    "COMEDY · ADVENTURE",
+    "A boy whose luck always goes wrong turns mishaps into adventures.",
+    "A fast-paced comedy about optimism.",
+    "MM",
+    "Comedy Adventure",
+    "CARTOON"
+  ],
+  [
+    "the-smurfs",
+    "The Smurfs",
+    "COMEDY · FANTASY",
+    "A tiny village of blue friends works together to outsmart trouble.",
+    "A family fantasy comedy about community.",
+    "SM",
+    "Comedy Fantasy",
+    "CARTOON"
+  ],
+  [
+    "popeye-the-sailor",
+    "Popeye the Sailor",
+    "COMEDY · CLASSIC",
+    "A sailor gets into comic adventures and finds strength when needed.",
+    "A classic slapstick cartoon.",
+    "PS",
+    "Comedy Classic",
+    "CARTOON"
+  ],
+  [
+    "motu-patlu",
+    "Motu Patlu",
+    "COMEDY · FAMILY",
+    "Two friends from Furfuri Nagar stumble into comic adventures.",
+    "A popular Indian comedy cartoon.",
+    "MP",
+    "Comedy Family",
+    "CARTOON"
+  ],
+  [
+    "chhota-bheem",
+    "Chhota Bheem",
+    "ADVENTURE · FAMILY",
+    "A brave boy and his friends protect Dholakpur and help its people.",
+    "An Indian family adventure about courage and friendship.",
+    "CB",
+    "Adventure Family",
+    "CARTOON"
+  ],
+  [
+    "roll-no-21",
+    "Roll No. 21",
+    "COMEDY · ADVENTURE",
+    "Kris and his friends face comic challenges inspired by mythology.",
+    "An Indian animated comedy-adventure.",
+    "R21",
+    "Comedy Adventure",
+    "CARTOON"
+  ],
+  [
+    "pakdam-pakdai",
+    "Pakdam Pakdai",
+    "COMEDY · FAMILY",
+    "A clever dog and three mischievous mice turn every day into a chase.",
+    "A lively slapstick cartoon.",
+    "PP",
+    "Comedy Family",
+    "CARTOON"
+  ],
+  [
+    "masha-and-the-bear",
+    "Masha and the Bear",
+    "COMEDY · FAMILY",
+    "An energetic little girl visits her patient bear friend.",
+    "A gentle family comedy about friendship.",
+    "MB",
+    "Comedy Family",
+    "CARTOON"
+  ],
+  [
+    "toy-story",
+    "Toy Story",
+    "ANIMATED MOVIE · FAMILY",
+    "A group of toys experience adventure whenever their owner is away.",
+    "A beloved animated story about friendship and loyalty.",
+    "TS",
+    "Movie Family",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "finding-nemo",
+    "Finding Nemo",
+    "ANIMATED MOVIE · ADVENTURE",
+    "A cautious clownfish crosses the ocean to find his missing son.",
+    "An underwater adventure about family and courage.",
+    "FN",
+    "Movie Adventure",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "finding-dory",
+    "Finding Dory",
+    "ANIMATED MOVIE · ADVENTURE",
+    "Dory sets out to find her family with help from her friends.",
+    "A warm ocean adventure about belonging.",
+    "FD",
+    "Movie Adventure",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "inside-out",
+    "Inside Out",
+    "ANIMATED MOVIE · FAMILY",
+    "Emotions guide a young girl through a major life change.",
+    "A creative family story about feelings and growing up.",
+    "IO",
+    "Movie Family",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "inside-out-2",
+    "Inside Out 2",
+    "ANIMATED MOVIE · FAMILY",
+    "New emotions arrive as a teenager navigates changing experiences.",
+    "A family comedy about identity and emotions.",
+    "IO2",
+    "Movie Family",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "coco",
+    "Coco",
+    "ANIMATED MOVIE · MUSIC",
+    "A young musician explores a colourful world connected to his family history.",
+    "A musical fantasy about memory and family.",
+    "CO",
+    "Movie Music",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "ratatouille",
+    "Ratatouille",
+    "ANIMATED MOVIE · COMEDY",
+    "A rat with a passion for cooking finds an unlikely path into a Paris kitchen.",
+    "A charming comedy about creativity and ambition.",
+    "RA",
+    "Movie Comedy",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "the-incredibles",
+    "The Incredibles",
+    "ANIMATED MOVIE · ACTION",
+    "A family of superheroes tries to balance ordinary life with saving the world.",
+    "A superhero adventure about family teamwork.",
+    "INC",
+    "Movie Action",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "the-incredibles-2",
+    "The Incredibles 2",
+    "ANIMATED MOVIE · ACTION",
+    "The superhero family faces new challenges while adjusting to public life.",
+    "A lively sequel about family and heroism.",
+    "I2",
+    "Movie Action",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "monsters-inc",
+    "Monsters, Inc.",
+    "ANIMATED MOVIE · COMEDY",
+    "Two monster friends discover that laughter may be more powerful than fear.",
+    "A funny fantasy about friendship and compassion.",
+    "MI",
+    "Movie Comedy",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "up",
+    "Up",
+    "ANIMATED MOVIE · ADVENTURE",
+    "An elderly adventurer sets off on an unexpected journey with a young scout.",
+    "A heartfelt adventure about dreams and connection.",
+    "UP",
+    "Movie Adventure",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "wreck-it-ralph",
+    "Wreck-It Ralph",
+    "ANIMATED MOVIE · COMEDY",
+    "A video-game villain searches for a new purpose beyond his usual role.",
+    "A colourful adventure through arcade game worlds.",
+    "WR",
+    "Movie Comedy",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "frozen",
+    "Frozen",
+    "ANIMATED MOVIE · FANTASY",
+    "Two sisters face a magical winter and discover the strength of family.",
+    "A musical fantasy about love and courage.",
+    "FR",
+    "Movie Fantasy",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "moana",
+    "Moana",
+    "ANIMATED MOVIE · ADVENTURE",
+    "A determined voyager sails beyond her island to restore its future.",
+    "A musical ocean adventure about identity and bravery.",
+    "MO",
+    "Movie Adventure",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "encanto",
+    "Encanto",
+    "ANIMATED MOVIE · FANTASY",
+    "A young woman searches for her place in a magical family.",
+    "A colourful musical story about family expectations.",
+    "EN",
+    "Movie Fantasy",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "zootopia",
+    "Zootopia",
+    "ANIMATED MOVIE · MYSTERY",
+    "A rookie rabbit officer teams up with a fox to solve a city mystery.",
+    "A buddy mystery comedy about cooperation.",
+    "ZO",
+    "Movie Mystery",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "big-hero-6",
+    "Big Hero 6",
+    "ANIMATED MOVIE · ACTION",
+    "A young robotics genius and his friends form a high-tech hero team.",
+    "A superhero adventure about invention and friendship.",
+    "BH",
+    "Movie Action",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "the-mitchells-vs-the-machines",
+    "The Mitchells vs. the Machines",
+    "ANIMATED MOVIE · COMEDY",
+    "A quirky family must work together during a robot uprising.",
+    "A high-energy family comedy about connection.",
+    "MV",
+    "Movie Comedy",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "the-bad-guys",
+    "The Bad Guys",
+    "ANIMATED MOVIE · COMEDY",
+    "A crew of animal criminals attempts to change its reputation.",
+    "A stylish heist comedy about second chances.",
+    "BG",
+    "Movie Comedy",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "puss-in-boots-the-last-wish",
+    "Puss in Boots: The Last Wish",
+    "ANIMATED MOVIE · ADVENTURE",
+    "A fearless cat seeks a way to restore his lost lives.",
+    "A witty fantasy adventure about courage and purpose.",
+    "PB",
+    "Movie Adventure",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "shrek",
+    "Shrek",
+    "ANIMATED MOVIE · COMEDY",
+    "An ogre’s quiet life changes when fairy-tale characters arrive in his swamp.",
+    "A comic fantasy about friendship and acceptance.",
+    "SH",
+    "Movie Comedy",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "shrek-2",
+    "Shrek 2",
+    "ANIMATED MOVIE · COMEDY",
+    "A newly married ogre visits his in-laws and faces unexpected complications.",
+    "A fairy-tale comedy about family and identity.",
+    "S2",
+    "Movie Comedy",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "the-secret-life-of-pets",
+    "The Secret Life of Pets",
+    "ANIMATED MOVIE · COMEDY",
+    "Pets discover a busy world beyond their owners’ homes.",
+    "A playful comedy about friendship and adventure.",
+    "SLP",
+    "Movie Comedy",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "despicable-me",
+    "Despicable Me",
+    "ANIMATED MOVIE · COMEDY",
+    "A supervillain’s plans change when three children enter his life.",
+    "A family comedy about unexpected affection.",
+    "DM",
+    "Movie Comedy",
+    "ANIMATED MOVIE"
+  ],
+  [
+    "howl-s-moving-castle",
+    "Howl’s Moving Castle",
+    "ANIMATED MOVIE · FANTASY",
+    "A young woman enters a moving magical castle after a mysterious spell.",
+    "A richly imagined fantasy about love and courage.",
+    "HM",
+    "Movie Fantasy",
+    "ANIMATED MOVIE"
+  ]
+];
+const phaseTwoCartoonIds = new Set(phaseTwoCatalogue.filter(item => item[7] === "CARTOON").map(item => item[0]));
+phaseTwoCatalogue.forEach(item => expandedCatalogue.push(item.slice(0, 7)));
+
 const posterPalettes = [
   "radial-gradient(circle at 50% 35%,#ffb34d,#a52d35 48%,#171020 88%)",
   "radial-gradient(circle at 50% 35%,#f5a34a,#b44b21 48%,#171020 88%)",
@@ -76,10 +1134,24 @@ expandedCatalogue.forEach(([id,title,genre,description,about,symbol,genres], ind
     posterClass: "poster-extra",
     posterStyle: posterPalettes[index % posterPalettes.length],
     mediaType: genre.includes("ANIMATED MOVIE") ? "ANIMATED MOVIE" :
-      (["pokemon","beyblade","doraemon","shin-chan","ninja-hattori","ben-10","tom-and-jerry","oggy-and-the-cockroaches","courage-the-cowardly-dog","spongebob-squarepants","adventure-time","gravity-falls","avatar-the-last-airbender"].includes(id) ? "CARTOON" : "ANIME"),
+      (phaseTwoCartoonIds.has(id) || ["pokemon","beyblade","doraemon","shin-chan","ninja-hattori","ben-10","tom-and-jerry","oggy-and-the-cockroaches","courage-the-cowardly-dog","spongebob-squarepants","adventure-time","gravity-falls","avatar-the-last-airbender"].includes(id) ? "CARTOON" : "ANIME"),
     filterGenres: genres
   };
 });
+function addPhaseTwoTypeFilters() {
+  const row = document.getElementById("genres");
+  if (!row || row.dataset.phaseTwoReady === "yes") return;
+  row.dataset.phaseTwoReady = "yes";
+  const types = [["ANIME","Anime"],["CARTOON","Cartoons"],["ANIMATED","Movies"]];
+  types.forEach(([value,label]) => {
+    const button = document.createElement("button");
+    button.className = "genre";
+    button.dataset.genre = value;
+    button.textContent = label;
+    row.appendChild(button);
+  });
+}
+
 function addExpandedCatalogueCards() {
   const grid = document.getElementById("animeGrid");
   if (!grid) return;
@@ -98,6 +1170,12 @@ function addExpandedCatalogueCards() {
     card.addEventListener("click", () => openDetail(id));
     grid.appendChild(card);
   });
+  document.querySelectorAll("#animeGrid .anime-card").forEach(card => {
+    if (!["CARTOON","ANIMATED"].some(type => (card.dataset.genre || "").split(/\s+/).includes(type))) {
+      card.dataset.genre = `${card.dataset.genre || ""} ANIME`.trim();
+    }
+  });
+  addPhaseTwoTypeFilters();
 }
 
 const dragonBallEpisodesData = {
