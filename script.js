@@ -1608,18 +1608,25 @@ if (location.hash === "#dragon-ball-watch") {
   history.replaceState({ page: "home" }, "", location.href);
 }
 
-// Automatic anime catalogue: metadata and posters from AniList (no video streams).
+// Automatic anime catalogue: public metadata and posters from AniList.
+// This catalogue replaces the four manually-coded starter cards.
 async function loadAutomaticAnimeCatalogue() {
   const grid = document.getElementById("animeGrid");
   if (!grid || grid.dataset.automaticLoaded === "yes") return;
   grid.dataset.automaticLoaded = "yes";
+
+  // Remove the old four cards immediately; never leave them as a fake fallback.
+  grid.innerHTML = '<p class="catalogue-loading" style="grid-column:1/-1;text-align:center;padding:28px;color:#cbb7ff">Loading the automatic anime catalogue…</p>';
+  const note = document.getElementById("automaticCatalogueNote");
+  if (note) note.textContent = "Loading trending anime…";
+
   const query = `query ($page: Int, $perPage: Int) {
     Page(page: $page, perPage: $perPage) {
       media(type: ANIME, sort: TRENDING_DESC, isAdult: false) {
         id
         title { romaji english }
         description(asHtml: false)
-        coverImage { large }
+        coverImage { extraLarge large }
         genres
         averageScore
         episodes
@@ -1628,53 +1635,71 @@ async function loadAutomaticAnimeCatalogue() {
       }
     }
   }`;
+
   try {
     const response = await fetch("https://graphql.anilist.co", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({ query, variables: { page: 1, perPage: 50 } })
     });
-    if (!response.ok) throw new Error("Catalogue request failed");
+    if (!response.ok) throw new Error(`AniList returned ${response.status}`);
     const result = await response.json();
     const items = result?.data?.Page?.media || [];
-    // Remove the four manually coded starter cards; show the automatic catalogue instead.
+    if (!items.length) throw new Error("AniList returned no anime");
+
     grid.innerHTML = "";
     currentAnimePage = 1;
     items.forEach(anime => {
       const title = anime.title?.english || anime.title?.romaji || "Untitled Anime";
       const id = `anilist-${anime.id}`;
-      if (descriptions[id]) return;
-      const genres = (anime.genres || []).slice(0, 3);
-      const genreText = genres.join(" · ") || "ANIME";
-      const posterImage = anime.coverImage?.large || "";
+      const genres = Array.isArray(anime.genres) ? anime.genres : [];
+      const genreText = genres.slice(0, 3).join(" · ") || "ANIME";
+      const posterImage = anime.coverImage?.extraLarge || anime.coverImage?.large || "";
+      const description = (anime.description || "Discover this anime on Devan Anime.")
+        .replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 420);
+      const meta = [anime.format, anime.seasonYear, anime.episodes ? `${anime.episodes} episodes` : ""]
+        .filter(Boolean).join(" · ");
+
       descriptions[id] = {
         title,
         genre: genreText.toUpperCase(),
         symbol: "✦",
-        description: (anime.description || "Discover this anime on Devan Anime.").replace(/<[^>]*>/g, "").slice(0, 420),
-        about: ` ${anime.format || "Anime"}${anime.seasonYear ? ` · ${anime.seasonYear}` : ""}${anime.episodes ? ` · ${anime.episodes} episodes` : ""}. Anime information and poster supplied by AniList. Video availability depends on authorized viewing sources.`,
+        description,
+        about: meta ? `${meta}. Anime information and poster supplied by AniList. Video availability depends on authorized viewing sources.` : description,
         posterImage
       };
+
       const card = document.createElement("article");
       card.className = "anime-card";
       card.dataset.id = id;
       card.dataset.title = title.toLowerCase();
       card.dataset.genre = genres.join(" ");
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
       card.innerHTML = `
-        <div class="anime-poster" style="height:220px;min-height:220px;background-image:url('${posterImage.replace(/'/g, "%27")}');background-size:cover;background-position:center;">
+        <div class="anime-poster" style="height:220px;min-height:220px;background-image:linear-gradient(180deg,transparent,rgba(8,7,18,.3)),url('${posterImage.replace(/'/g, "%27")}');background-size:cover;background-position:center;">
           <span class="anime-card-badge">TRENDING</span>
         </div>
-        <div class="anime-card-info"><h3>${title.replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}</h3>
-        <p>${genreText}</p></div>`;
-      card.addEventListener("click", () => openDetail(id));
+        <div class="anime-card-info"><h3></h3><p></p><small></small></div>`;
+      card.querySelector("h3").textContent = title;
+      card.querySelector("p").textContent = genreText;
+      card.querySelector("small").textContent = meta || (anime.averageScore ? `Score ${anime.averageScore}%` : "Explore anime details");
+      const openCard = () => openDetail(id);
+      card.addEventListener("click", openCard);
+      card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openCard(); }
+      });
       grid.appendChild(card);
     });
+
+    if (note) note.textContent = `${items.length} trending anime loaded automatically.`;
     applyAnimeFilters();
     renderMyList();
   } catch (error) {
     console.warn("Automatic anime catalogue could not load:", error);
-    const note = document.getElementById("automaticCatalogueNote");
-    if (note) note.textContent = "Automatic catalogue is temporarily unavailable. Please try again later.";
+    grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:28px;color:#ffb7c5">Automatic catalogue could not load right now. Check your internet connection and refresh the page.</p>';
+    if (note) note.textContent = "Automatic catalogue is temporarily unavailable.";
+    applyAnimeFilters();
   }
 }
 
