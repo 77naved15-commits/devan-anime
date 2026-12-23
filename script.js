@@ -1,3 +1,4 @@
+
 const descriptions = {
   "dragon-ball": {
     title: "Dragon Ball",
@@ -2497,17 +2498,78 @@ document.getElementById("epDetailWatchBtn")?.addEventListener("click", event => 
   openWatchPage(ep);
 });
 
+let animeCardPage = 1;
+
+function setupAnimeCardPagination() {
+  const grid = document.getElementById("animeGrid");
+  if (!grid || document.getElementById("animeCardPagination")) return;
+
+  const controls = document.createElement("div");
+  controls.id = "animeCardPagination";
+  controls.className = "anime-card-pagination";
+  controls.innerHTML = `
+    <button type="button" id="animeCardsPrev" aria-label="Previous anime cards">‹ Previous</button>
+    <span id="animeCardsPage" aria-live="polite">Page 1</span>
+    <button type="button" id="animeCardsNext" aria-label="Next anime cards">Next ›</button>`;
+  grid.parentNode.insertBefore(controls, grid);
+
+  const style = document.createElement("style");
+  style.id = "animeCardPaginationStyle";
+  style.textContent = `
+    .anime-card-pagination{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin:12px 0 16px;position:relative;z-index:2}
+    .anime-card-pagination button{border:1px solid rgba(154,125,255,.55);background:linear-gradient(135deg,#211b3c,#11101d);color:#fff;border-radius:999px;padding:10px 16px;font:600 13px inherit;cursor:pointer;min-height:40px}
+    .anime-card-pagination button:disabled{opacity:.35;cursor:not-allowed}
+    .anime-card-pagination span{color:#bdb7d7;font-size:12px;min-width:55px;text-align:center}
+    #animeGrid .anime-card[hidden]{display:none!important}
+    @media(max-width:600px){.anime-card-pagination{margin:8px 0 12px;gap:8px}.anime-card-pagination button{padding:9px 13px;min-height:38px}}
+  `;
+  document.head.appendChild(style);
+
+  controls.querySelector("#animeCardsPrev").addEventListener("click", () => {
+    if (animeCardPage > 1) { animeCardPage--; updateAnimeCardPagination(); }
+  });
+  controls.querySelector("#animeCardsNext").addEventListener("click", () => {
+    animeCardPage++; updateAnimeCardPagination();
+  });
+  updateAnimeCardPagination();
+}
+
+function updateAnimeCardPagination() {
+  const grid = document.getElementById("animeGrid");
+  const controls = document.getElementById("animeCardPagination");
+  if (!grid || !controls) return;
+  const cards = Array.from(grid.querySelectorAll(".anime-card"));
+  const visibleCards = cards.filter(card => card.dataset.filterHidden !== "yes");
+  const perPage = window.matchMedia("(max-width: 600px)").matches ? 4 : 8;
+  const totalPages = Math.max(1, Math.ceil(visibleCards.length / perPage));
+  animeCardPage = Math.min(Math.max(1, animeCardPage), totalPages);
+  const start = (animeCardPage - 1) * perPage;
+  cards.forEach(card => { card.hidden = true; });
+  visibleCards.slice(start, start + perPage).forEach(card => { card.hidden = false; });
+  const prev = controls.querySelector("#animeCardsPrev");
+  const next = controls.querySelector("#animeCardsNext");
+  const label = controls.querySelector("#animeCardsPage");
+  prev.disabled = animeCardPage <= 1;
+  next.disabled = animeCardPage >= totalPages;
+  label.textContent = `Page ${animeCardPage} / ${totalPages}`;
+  controls.hidden = visibleCards.length <= perPage;
+}
+
 function applyAnimeFilters() {
   let visible = 0;
-  document.querySelectorAll(".anime-card").forEach(card => {
+  document.querySelectorAll("#animeGrid .anime-card").forEach(card => {
     const titleMatch = (card.dataset.title || "").toLowerCase().includes(searchTerm);
     const genreMatch = activeGenre === "All" ||
       (card.dataset.genre || "").split(/\s+/).includes(activeGenre);
-    card.hidden = !(titleMatch && genreMatch);
-    if (!card.hidden) visible++;
+    const matches = titleMatch && genreMatch;
+    card.dataset.filterHidden = matches ? "no" : "yes";
+    if (matches) visible++;
   });
+  animeCardPage = 1;
   const emptyState = document.getElementById("emptyState");
   if (emptyState) emptyState.hidden = visible !== 0;
+  setupAnimeCardPagination();
+  updateAnimeCardPagination();
 }
 
 function toggleWatchlist(id) {
@@ -2847,5 +2909,3 @@ async function loadAutomaticAnimeCatalogue() {
 }
 
 loadAutomaticAnimeCatalogue();
-
-Response complete
