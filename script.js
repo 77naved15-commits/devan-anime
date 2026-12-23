@@ -1330,17 +1330,51 @@ document.getElementById("epDetailWatchBtn")?.addEventListener("click", event => 
   openWatchPage(ep);
 });
 
+let currentAnimePage = 1;
+const animeCardsPerPage = 8;
+
 function applyAnimeFilters() {
-  let visible = 0;
-  document.querySelectorAll(".anime-card").forEach(card => {
+  const cards = [...document.querySelectorAll("#animeGrid .anime-card")];
+  const matchingCards = cards.filter(card => {
     const titleMatch = (card.dataset.title || "").toLowerCase().includes(searchTerm);
     const genreMatch = activeGenre === "All" ||
-      (card.dataset.genre || "").split(/\s+/).includes(activeGenre);
-    card.hidden = !(titleMatch && genreMatch);
-    if (!card.hidden) visible++;
+      (card.dataset.genre || "").toLowerCase().split(/\s+/).includes(activeGenre.toLowerCase());
+    return titleMatch && genreMatch;
   });
+
+  const pageCount = Math.max(1, Math.ceil(matchingCards.length / animeCardsPerPage));
+  currentAnimePage = Math.min(currentAnimePage, pageCount);
+  const first = (currentAnimePage - 1) * animeCardsPerPage;
+  const visibleCards = new Set(matchingCards.slice(first, first + animeCardsPerPage));
+  cards.forEach(card => { card.hidden = !visibleCards.has(card); });
+
   const emptyState = document.getElementById("emptyState");
-  if (emptyState) emptyState.hidden = visible !== 0;
+  if (emptyState) emptyState.hidden = matchingCards.length !== 0;
+
+  let pagination = document.getElementById("animePagination");
+  if (!pagination && document.getElementById("animeGrid")) {
+    pagination = document.createElement("div");
+    pagination.id = "animePagination";
+    pagination.style.cssText = "display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:22px 0 34px;width:100%;";
+    document.getElementById("animeGrid").insertAdjacentElement("afterend", pagination);
+  }
+  if (pagination) {
+    pagination.innerHTML = `
+      <button type="button" id="animePrevPage" ${currentAnimePage <= 1 ? "disabled" : ""}>← PREVIOUS</button>
+      <span style="color:#cbb7ff;font-weight:700;letter-spacing:1px;">PAGE ${currentAnimePage} / ${pageCount}</span>
+      <button type="button" id="animeNextPage" ${currentAnimePage >= pageCount ? "disabled" : ""}>NEXT →</button>`;
+    pagination.querySelectorAll("button").forEach(button => {
+      button.style.cssText = "background:#211634;color:#fff;border:1px solid #8b55d7;border-radius:22px;padding:11px 17px;font-weight:700;";
+      if (button.disabled) button.style.opacity = ".4";
+    });
+    pagination.querySelector("#animePrevPage")?.addEventListener("click", () => {
+      if (currentAnimePage > 1) { currentAnimePage--; applyAnimeFilters(); document.getElementById("animeGrid")?.scrollIntoView({behavior:"smooth",block:"start"}); }
+    });
+    pagination.querySelector("#animeNextPage")?.addEventListener("click", () => {
+      if (currentAnimePage < pageCount) { currentAnimePage++; applyAnimeFilters(); document.getElementById("animeGrid")?.scrollIntoView({behavior:"smooth",block:"start"}); }
+    });
+    pagination.hidden = matchingCards.length <= animeCardsPerPage;
+  }
 }
 
 function toggleWatchlist(id) {
@@ -1597,6 +1631,9 @@ async function loadAutomaticAnimeCatalogue() {
     if (!response.ok) throw new Error("Catalogue request failed");
     const result = await response.json();
     const items = result?.data?.Page?.media || [];
+    // Remove the four manually coded starter cards; show the automatic catalogue instead.
+    grid.innerHTML = "";
+    currentAnimePage = 1;
     items.forEach(anime => {
       const title = anime.title?.english || anime.title?.romaji || "Untitled Anime";
       const id = `anilist-${anime.id}`;
@@ -1618,7 +1655,7 @@ async function loadAutomaticAnimeCatalogue() {
       card.dataset.title = title.toLowerCase();
       card.dataset.genre = genres.join(" ");
       card.innerHTML = `
-        <div class="anime-poster" style="background-image:url('${posterImage.replace(/'/g, "%27")}');background-size:cover;background-position:center;">
+        <div class="anime-poster" style="height:220px;min-height:220px;background-image:url('${posterImage.replace(/'/g, "%27")}');background-size:cover;background-position:center;">
           <span class="anime-card-badge">TRENDING</span>
         </div>
         <div class="anime-card-info"><h3>${title.replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}</h3>
@@ -1636,3 +1673,4 @@ async function loadAutomaticAnimeCatalogue() {
 }
 
 loadAutomaticAnimeCatalogue();
+Response complete
