@@ -1615,6 +1615,14 @@ async function loadAutomaticAnimeCatalogue(forceReload = false) {
   if (grid.dataset.automaticLoading === "yes") return;
   grid.dataset.automaticLoading = "yes";
 
+  // Remove the old hand-picked cards immediately. The HTML is also shipped with an empty grid.
+  // This prevents stale cards from remaining visible if the catalogue request is slow or fails.
+  grid.replaceChildren();
+  grid.dataset.automaticLoaded = "no";
+  currentAnimePage = 1;
+  const oldPagination = document.getElementById("animePagination");
+  if (oldPagination) oldPagination.remove();
+
   let note = document.getElementById("automaticCatalogueNote");
   if (!note) {
     note = document.createElement("p");
@@ -1682,23 +1690,29 @@ async function loadAutomaticAnimeCatalogue(forceReload = false) {
       card.tabIndex = 0;
       card.setAttribute("role", "button");
 
+      // Match the existing index.html/style.css card structure exactly.
       const poster = document.createElement("div");
-      poster.className = "anime-poster";
-      poster.style.cssText = "height:220px;min-height:220px;background-size:cover;background-position:center;";
-      if (posterImage) poster.style.backgroundImage = `url("${posterImage}")`;
+      poster.className = "poster poster-extra";
+      poster.style.background = "linear-gradient(145deg, #242044, #10101d)";
+      if (posterImage) {
+        poster.style.backgroundImage = `linear-gradient(180deg, rgba(8,7,18,.02), rgba(8,7,18,.72)), url("${posterImage}")`;
+        poster.style.backgroundSize = "cover";
+        poster.style.backgroundPosition = "center";
+      }
       const badge = document.createElement("span");
-      badge.className = "anime-card-badge";
+      badge.className = "poster-tag";
       badge.textContent = "TRENDING";
       poster.appendChild(badge);
 
-      const info = document.createElement("div");
-      info.className = "anime-card-info";
-      const heading = document.createElement("h3");
+      const category = document.createElement("span");
+      category.className = "card-meta";
+      category.textContent = genreText;
+      const heading = document.createElement("strong");
       heading.textContent = title;
-      const genre = document.createElement("p");
-      genre.textContent = genreText;
-      info.append(heading, genre);
-      card.append(poster, info);
+      const summary = document.createElement("small");
+      summary.textContent = [anime.format, anime.seasonYear, anime.episodes ? `${anime.episodes} EPISODES` : ""]
+        .filter(Boolean).join(" · ") || "Explore anime details";
+      card.append(poster, category, heading, summary);
 
       const open = () => openDetail(id);
       card.addEventListener("click", open);
@@ -1716,19 +1730,142 @@ async function loadAutomaticAnimeCatalogue(forceReload = false) {
     applyAnimeFilters();
     renderMyList();
   } catch (error) {
-    console.warn("Automatic anime catalogue could not load:", error);
+    console.warn("AniList catalogue request failed; trying backup catalogue:", error);
+    try {
+      // Backup source: Jikan's public MyAnimeList catalogue API.
+      const backupResponse = await fetch("https://api.jikan.moe/v4/top/anime?limit=25&sfw=true", {
+        headers: { "Accept": "application/json" }
+      });
+      if (!backupResponse.ok) throw new Error(`Backup catalogue request failed (${backupResponse.status})`);
+      const backupResult = await backupResponse.json();
+      const backupItems = Array.isArray(backupResult?.data) ? backupResult.data : [];
+      if (!backupItems.length) throw new Error("Backup catalogue returned no anime entries");
+
+      grid.replaceChildren();
+      currentAnimePage = 1;
+      backupItems.forEach(anime => {
+        const title = anime.title_english || anime.title || "Untitled Anime";
+        const id = `jikan-${anime.mal_id}`;
+        const genres = Array.isArray(anime.genres) ? anime.genres.map(item => item.name).filter(Boolean).slice(0, 3) : [];
+        const genreText = genres.join(" · ") || "ANIME";
+        const posterImage = anime.images?.webp?.large_image_url || anime.images?.jpg?.large_image_url || "";
+        const description = (anime.synopsis || "Discover this anime on Devan Anime.").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 420);
+        descriptions[id] = {
+          title,
+          genre: genreText.toUpperCase(),
+          symbol: "✦",
+          description,
+          about: `${anime.type || "Anime"}${anime.year ? ` · ${anime.year}` : ""}${anime.episodes ? ` · ${anime.episodes} episodes` : ""}. Catalogue data supplied by MyAnimeList via Jikan. Video availability depends on authorized viewing sources.`,
+          posterImage
+        };
+
+        const card = document.createElement("article");
+        card.className = "anime-card";
+        card.dataset.id = id;
+        card.dataset.title = title.toLowerCase();
+        card.dataset.genre = genres.join(" ").toLowerCase();
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        const poster = document.createElement("div");
+        poster.className = "poster poster-extra";
+        poster.style.background = "linear-gradient(145deg, #242044, #10101d)";
+        if (posterImage) {
+          poster.style.backgroundImage = `linear-gradient(180deg, rgba(8,7,18,.02), rgba(8,7,18,.72)), url("${posterImage}")`;
+          poster.style.backgroundSize = "cover";
+          poster.style.backgroundPosition = "center";
+        }
+        const badge = document.createElement("span");
+        badge.className = "poster-tag";
+        badge.textContent = "POPULAR";
+        poster.appendChild(badge);
+        const category = document.createElement("span");
+        category.className = "card-meta";
+        category.textContent = genreText;
+        const heading = document.createElement("strong");
+        heading.textContent = title;
+        const summary = document.createElement("small");
+        summary.textContent = [anime.type, anime.year, anime.episodes ? `${anime.episodes} EPISODES` : ""].filter(Boolean).join(" · ") || "Explore anime details";
+        card.append(poster, category, heading, summary);
+        const open = () => openDetail(id);
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
+        });
+        grid.appendChild(card);
+      });
+      grid.dataset.automaticLoaded = "yes";
+      note.textContent = `${backupItems.length} anime loaded from backup catalogue.`;
+      applyAnimeFilters();
+      renderMyList();
+      return;
+    } catch (backupError) {
+      console.warn("Backup anime catalogue could not load:", backupError);
+    }
+
+    // Offline safety net: never leave the Trending section completely blank.
+    // The live AniList/Jikan catalogues will replace these cards automatically when reachable.
+    const offlineAnime = [
+      { id: "dragon-ball", title: "Dragon Ball", genres: ["Action", "Adventure"], description: "Goku's journey begins with the search for the Dragon Balls.", about: "Classic action-adventure anime featuring Goku and his friends." },
+      { id: "naruto", title: "Naruto", genres: ["Action", "Adventure"], description: "A young ninja dreams of becoming the strongest leader of his village.", about: "Explore Naruto's world, characters and story." },
+      { id: "one-piece", title: "One Piece", genres: ["Adventure", "Fantasy"], description: "A pirate crew sets sail in search of the legendary One Piece.", about: "A vast adventure about friendship, freedom and the sea." },
+      { id: "attack-on-titan", title: "Attack on Titan", genres: ["Action", "Drama"], description: "Humanity fights for survival behind enormous walls.", about: "A dark fantasy story full of mysteries and difficult choices." },
+      { id: "demon-slayer", title: "Demon Slayer", genres: ["Action", "Fantasy"], description: "Tanjiro joins the Demon Slayer Corps to protect humanity.", about: "A fantasy action series about family, courage and perseverance." },
+      { id: "jujutsu-kaisen", title: "Jujutsu Kaisen", genres: ["Action", "Fantasy"], description: "Yuji enters a hidden world of curses and sorcerers.", about: "Supernatural action and dark fantasy." },
+      { id: "my-hero-academia", title: "My Hero Academia", genres: ["Action", "Sci-Fi"], description: "A boy without powers works toward becoming a great hero.", about: "A superhero adventure about courage and responsibility." },
+      { id: "death-note", title: "Death Note", genres: ["Drama", "Fantasy"], description: "A mysterious notebook changes the fate of the world.", about: "A psychological thriller about justice and power." },
+      { id: "solo-leveling", title: "Solo Leveling", genres: ["Action", "Fantasy"], description: "The weakest hunter gains a mysterious power to level up.", about: "A fantasy action adventure about growth and survival." },
+      { id: "spy-family", title: "Spy x Family", genres: ["Action", "Comedy"], description: "A spy, an assassin and a telepath form an unusual family.", about: "A comedy-action series about a very unusual family." },
+      { id: "fullmetal-alchemist", title: "Fullmetal Alchemist: Brotherhood", genres: ["Action", "Adventure"], description: "Two brothers search for the Philosopher's Stone.", about: "A fantasy adventure about sacrifice, family and redemption." },
+      { id: "bleach", title: "Bleach", genres: ["Action", "Adventure"], description: "Ichigo gains the powers of a Soul Reaper.", about: "Supernatural action following Ichigo and the Soul Reapers." }
+    ];
     grid.replaceChildren();
     currentAnimePage = 1;
+    offlineAnime.forEach(anime => {
+      descriptions[anime.id] = {
+        title: anime.title,
+        genre: anime.genres.join(" · ").toUpperCase(),
+        symbol: "✦",
+        description: anime.description,
+        about: anime.about
+      };
+      const card = document.createElement("article");
+      card.className = "anime-card";
+      card.dataset.id = anime.id;
+      card.dataset.title = anime.title.toLowerCase();
+      card.dataset.genre = anime.genres.join(" ").toLowerCase();
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      const poster = document.createElement("div");
+      poster.className = "poster poster-extra";
+      poster.style.cssText = "background:linear-gradient(145deg,#38265f,#11101f);display:flex;align-items:center;justify-content:center;font-size:42px;color:#d9c4ff;";
+      poster.textContent = "✦";
+      const category = document.createElement("span");
+      category.className = "card-meta";
+      category.textContent = anime.genres.join(" · ").toUpperCase();
+      const heading = document.createElement("strong");
+      heading.textContent = anime.title;
+      const summary = document.createElement("small");
+      summary.textContent = "Explore anime details";
+      card.append(poster, category, heading, summary);
+      const open = () => openDetail(anime.id);
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
+      });
+      grid.appendChild(card);
+    });
+    grid.dataset.automaticLoaded = "yes";
     note.replaceChildren();
     const message = document.createElement("span");
-    message.textContent = "Automatic catalogue is temporarily unavailable. Check your connection and try again.";
+    message.textContent = "Showing 12 starter titles. Live catalogue will refresh when the data service is reachable.";
     const retry = document.createElement("button");
     retry.type = "button";
-    retry.textContent = "RETRY";
+    retry.textContent = "RETRY LIVE CATALOGUE";
     retry.style.cssText = "margin-left:10px;padding:9px 16px;border-radius:20px;border:1px solid #8b55d7;background:#211634;color:white;font-weight:700;";
     retry.addEventListener("click", () => loadAutomaticAnimeCatalogue(true));
     note.append(message, retry);
     applyAnimeFilters();
+    renderMyList();
   } finally {
     delete grid.dataset.automaticLoading;
   }
