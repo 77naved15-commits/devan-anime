@@ -1651,14 +1651,26 @@ async function loadAutomaticAnimeCatalogue(forceReload = false) {
   }`;
 
   try {
-    const response = await fetch("https://graphql.anilist.co", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ query, variables: { page: 1, perPage: 50 } })
-    });
-    if (!response.ok) throw new Error(`AniList request failed (${response.status})`);
-    const result = await response.json();
-    const items = result?.data?.Page?.media || [];
+    // AniList returns at most 50 entries per page. Fetch four pages so the
+    // catalogue is not accidentally limited to the first 50 results.
+    const items = [];
+    let hasNextPage = true;
+    const maxPages = 4;
+    for (let page = 1; page <= maxPages && hasNextPage; page++) {
+      if (page > 1) await new Promise(resolve => setTimeout(resolve, 1100));
+      const response = await fetch("https://graphql.anilist.co", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ query, variables: { page, perPage: 50 } })
+      });
+      if (!response.ok) throw new Error(`AniList request failed (${response.status}) on page ${page}`);
+      const result = await response.json();
+      const pageItems = result?.data?.Page?.media || [];
+      if (!pageItems.length && page === 1) throw new Error("AniList returned no anime entries");
+      items.push(...pageItems);
+      hasNextPage = result?.data?.Page?.pageInfo?.hasNextPage ?? pageItems.length === 50;
+      if (pageItems.length < 50) hasNextPage = false;
+    }
     if (!items.length) throw new Error("AniList returned no anime entries");
 
     // The catalogue is fully automatic: remove every manually hard-coded starter card.
@@ -1726,19 +1738,25 @@ async function loadAutomaticAnimeCatalogue(forceReload = false) {
     });
 
     grid.dataset.automaticLoaded = "yes";
-    note.textContent = `${items.length} anime loaded automatically.`;
+    note.textContent = `${items.length} anime loaded automatically from AniList.`;
     applyAnimeFilters();
     renderMyList();
   } catch (error) {
     console.warn("AniList catalogue request failed; trying backup catalogue:", error);
     try {
       // Backup source: Jikan's public MyAnimeList catalogue API.
-      const backupResponse = await fetch("https://api.jikan.moe/v4/top/anime?limit=25&sfw=true", {
-        headers: { "Accept": "application/json" }
-      });
-      if (!backupResponse.ok) throw new Error(`Backup catalogue request failed (${backupResponse.status})`);
-      const backupResult = await backupResponse.json();
-      const backupItems = Array.isArray(backupResult?.data) ? backupResult.data : [];
+      const backupItems = [];
+      for (let page = 1; page <= 3; page++) {
+        if (page > 1) await new Promise(resolve => setTimeout(resolve, 1100));
+        const backupResponse = await fetch(`https://api.jikan.moe/v4/top/anime?page=${page}&limit=25&sfw=true`, {
+          headers: { "Accept": "application/json" }
+        });
+        if (!backupResponse.ok) throw new Error(`Backup catalogue request failed (${backupResponse.status}) on page ${page}`);
+        const backupResult = await backupResponse.json();
+        const pageItems = Array.isArray(backupResult?.data) ? backupResult.data : [];
+        backupItems.push(...pageItems);
+        if (!backupResult?.pagination?.has_next_page || pageItems.length === 0) break;
+      }
       if (!backupItems.length) throw new Error("Backup catalogue returned no anime entries");
 
       grid.replaceChildren();
@@ -1794,7 +1812,7 @@ async function loadAutomaticAnimeCatalogue(forceReload = false) {
         grid.appendChild(card);
       });
       grid.dataset.automaticLoaded = "yes";
-      note.textContent = `${backupItems.length} anime loaded from backup catalogue.`;
+      note.textContent = `${backupItems.length} anime loaded automatically from backup catalogue.`;
       applyAnimeFilters();
       renderMyList();
       return;
