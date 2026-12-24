@@ -41,7 +41,7 @@
       margin-top: 12px;
       text-align: center;
     }
-  
+
     .universe-section { padding-top: 8px; }
     .universe-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
     .universe-card { min-height:116px; display:flex; align-items:center; gap:14px; padding:18px; color:inherit; text-decoration:none; border:1px solid #ffffff20; border-radius:16px; background:linear-gradient(135deg,#191426,#0d0d18); transition:transform .2s ease,border-color .2s ease; }
@@ -184,6 +184,23 @@
       </div>
 
       <p class="empty-state" id="emptyState" hidden>No anime found. Try another search.</p>
+    </section>
+
+    <section class="section" id="browseSection">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DISCOVER MORE</p>
+          <h2>Browse <em>All Anime</em></h2>
+        </div>
+        <span class="section-note">Powered by AniList</span>
+      </div>
+      <div id="browseGrid"></div>
+      <div class="ab-pager">
+        <button id="browsePrev" type="button">← PREVIOUS</button>
+        <span id="browsePageLabel">Page 1</span>
+        <button id="browseNext" type="button">NEXT →</button>
+      </div>
+      <p class="ab-status" id="browseStatus"></p>
     </section>
 
     <section class="section admin-added-section" id="latestEpisodesSection">
@@ -414,6 +431,7 @@
 
   <script src="script.js?v=20261224-2" defer></script>
   <script src="public-episodes.js?v=20261224-2" defer></script>
+  <script src="anime-browse.js?v=1" defer></script>
 
 </body>
 </html>
