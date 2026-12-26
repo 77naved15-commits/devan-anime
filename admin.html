@@ -3,94 +3,427 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>DEVAN ANIME | Your Anime Universe</title>
+  <meta name="description" content="Discover anime worlds, legendary stories, popular series and episodes on Devan Anime. Explore Dragon Ball, Naruto, One Piece and more.">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#090812">
-  <title>DEVAN ANIME | Admin</title>
+
+  <meta property="og:site_name" content="DEVAN ANIME">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DEVAN ANIME | Your Anime Universe">
+  <meta property="og:description" content="Explore Dragon Ball, Naruto, One Piece and more anime on Devan Anime.">
+  <meta property="og:url" content="https://devan-anime-site.pages.dev/">
+  <meta property="og:image" content="https://devan-anime-site.pages.dev/assets/devan-mark.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DEVAN ANIME | Your Anime Universe">
+  <meta name="twitter:description" content="Explore anime worlds and legendary stories on Devan Anime.">
+
+  <meta name="google-site-verification" content="7cXf7QO2Z9H8-M1rJEOlWOCwOfV-rSCM-pXnrMbJH18">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "DEVAN ANIME",
+    "alternateName": "Devan Anime",
+    "url": "https://devan-anime-site.pages.dev/"
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="assets/devan-mark.png">
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .watch-player {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid #9b55ff;
+      border-radius: 14px;
+      box-shadow: 0 0 25px #8b45ff44;
+    }
+
+    .watch-player video {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .video-test-note {
+      margin-top: 12px;
+      text-align: center;
+    }
+  </style>
 </head>
-<body class="admin-page">
-  <main class="admin-wrap">
-    <header class="admin-header">
-      <div>
-        <h1>DEVAN <span style="color:#bd82ff">ADMIN</span></h1>
-        <p>Manage published anime episodes</p>
+
+<body>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+
+    <a class="brand" href="#" id="homeLink" aria-label="Devan Anime home">
+      <span class="brand-emblem">
+        <img src="assets/devan-mark.png" alt="Devan Anime logo">
+      </span>
+      <span class="brand-wordmark">
+        DEVAN <b>ANIME</b>
+        <small>YOUR WORLD. YOUR ANIME.</small>
+      </span>
+    </a>
+
+    <nav class="desktop-nav">
+      <a href="#discover">Discover</a>
+      <a href="#trending">Trending</a>
+      <a href="#genres">Genres</a>
+      <a href="#myListSection">My List</a>
+    </nav>
+
+    <div class="search-wrap">
+      <label class="search">
+        <span>⌕</span>
+        <input id="searchInput" placeholder="Search anime..." aria-label="Search anime" autocomplete="off">
+        <kbd>ENTER</kbd>
+      </label>
+      <div class="search-suggestions" id="searchSuggestions" hidden></div>
+    </div>
+
+    <button class="profile-button" id="profileButton" type="button" aria-label="Profile">◉</button>
+
+  </header>
+
+  <main id="homeView">
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> DEVAN ANIME · YOUR NEXT ADVENTURE</p>
+
+        <p class="seo-intro">
+          Explore Anime Series, Characters & Episodes
+        </p>
+
+        <h1>YOUR WORLD.<br><em>YOUR ANIME.</em></h1>
+
+        <p class="hero-text">
+          Enter unforgettable worlds, meet legendary characters and discover the next story you will love.
+        </p>
+        <a class="primary-btn" href="#trending">EXPLORE ANIME <span>↗</span></a>
       </div>
-      <a class="admin-top-link" href="index.html">← VIEW WEBSITE</a>
-    </header>
 
-    <section class="admin-panel admin-login" id="loginPanel">
-      <h2>ADMIN LOGIN</h2>
-      <form id="loginForm">
-        <div class="admin-field">
-          <label for="adminPassword">ADMIN PASSWORD</label>
-          <input id="adminPassword" type="password" autocomplete="current-password" required maxlength="200" placeholder="Enter your admin password">
-        </div>
-        <div class="admin-actions"><button class="admin-btn primary" type="submit">SECURE LOGIN</button></div>
-      </form>
-      <p class="admin-status" id="loginStatus" hidden aria-live="polite"></p>
+      <div class="hero-art">
+        <div class="orbit orbit-a"></div>
+        <div class="orbit orbit-b"></div>
+        <div class="energy-core"><span>DA</span><i></i></div>
+        <div class="hero-caption">POWER UP YOUR<br><b>IMAGINATION</b></div>
+      </div>
+
+      <div class="hero-index">01 <span>/ 04</span></div>
     </section>
 
-    <section id="dashboard" hidden>
-      <section class="admin-panel">
-        <div class="admin-header">
-          <div><h2 id="formHeading">ADD NEW EPISODE</h2><p>Fill the details and publish it to the website.</p></div>
-          <button class="admin-btn" id="logoutBtn" type="button">LOG OUT</button>
+    <section class="section" id="discover">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">FIND YOUR NEXT OBSESSION</p>
+          <h2>Explore <em>Anime</em></h2>
         </div>
-        <form id="episodeForm">
-          <div class="admin-form-grid">
-            <div class="admin-field">
-              <label for="animeId">ANIME</label>
-              <select id="animeId" required>
-                <option value="dragon-ball">Dragon Ball</option>
-                <option value="naruto">Naruto</option>
-                <option value="one-piece">One Piece</option>
-                <option value="attack-on-titan">Attack on Titan</option>
-              </select>
-            </div>
-            <div class="admin-field">
-              <label for="episodeNumber">EPISODE NUMBER</label>
-              <input id="episodeNumber" type="number" min="1" max="99999" required placeholder="e.g. 154">
-            </div>
-            <div class="admin-field full">
-              <label for="episodeTitle">EPISODE TITLE</label>
-              <input id="episodeTitle" maxlength="180" required placeholder="Enter episode title">
-            </div>
-            <div class="admin-field full">
-              <label for="episodeDescription">DESCRIPTION</label>
-              <textarea id="episodeDescription" maxlength="2000" placeholder="Short episode summary (optional)"></textarea>
-            </div>
-            <div class="admin-field full">
-              <label for="thumbnailUrl">THUMBNAIL IMAGE URL (HTTPS)</label>
-              <input id="thumbnailUrl" type="url" placeholder="https://example.com/thumbnail.jpg">
-            </div>
-            <div class="admin-field full">
-              <label for="videoUrl">AUTHORIZED VIDEO URL (HTTPS)</label>
-              <input id="videoUrl" type="url" placeholder="Paste a video URL you own or are authorized to use">
-            </div>
-            <div class="admin-field">
-              <label for="episodeStatus">VISIBILITY</label>
-              <select id="episodeStatus"><option value="published">Published</option><option value="draft">Draft</option></select>
-            </div>
-          </div>
-          <div class="admin-actions">
-            <button class="admin-btn primary" id="saveEpisodeBtn" type="submit">＋ SAVE EPISODE</button>
-            <button class="admin-btn" id="cancelEditBtn" type="button" hidden>CANCEL EDIT</button>
-          </div>
-        </form>
-        <p class="admin-status" id="formStatus" hidden aria-live="polite"></p>
-      </section>
+        <span class="section-note">A universe of stories awaits</span>
+      </div>
 
-      <section class="admin-panel">
-        <div class="admin-header">
-          <div><h2>EPISODE LIBRARY</h2><p id="episodeTotal">Loading episodes…</p></div>
-          <button class="admin-btn" id="refreshBtn" type="button">REFRESH</button>
-        </div>
-        <div class="admin-episode-list" id="adminEpisodeList"><p class="admin-empty">Loading…</p></div>
-      </section>
+      <div class="genre-row" id="genres">
+        <button class="genre active" data-genre="All">All Anime</button>
+        <button class="genre" data-genre="Action">Action</button>
+        <button class="genre" data-genre="Adventure">Adventure</button>
+        <button class="genre" data-genre="Sci-Fi">Sci-Fi</button>
+        <button class="genre" data-genre="Fantasy">Fantasy</button>
+        <button class="genre" data-genre="Drama">Drama</button>
+      </div>
     </section>
+
+    <section class="section" id="trending">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">POPULAR IN THE UNIVERSE</p>
+          <h2>Trending <em>Now</em></h2>
+        </div>
+        <span class="section-note">Handpicked for you</span>
+      </div>
+
+      <div class="anime-grid" id="animeGrid">
+
+        <button class="anime-card" data-title="Dragon Ball" data-genre="Action Adventure" data-id="dragon-ball">
+          <div class="poster poster-dragon">
+            <span class="poster-symbol">龍</span>
+            <span class="poster-tag">LEGENDARY</span>
+          </div>
+          <span class="card-meta">ACTION · ADVENTURE</span>
+          <strong>Dragon Ball</strong>
+          <small>Power knows no limits</small>
+        </button>
+
+        <button class="anime-card" data-title="Naruto" data-genre="Action Adventure" data-id="naruto">
+          <div class="poster poster-naruto">
+            <span class="poster-symbol">忍</span>
+            <span class="poster-tag">ICONIC</span>
+          </div>
+          <span class="card-meta">ACTION · ADVENTURE</span>
+          <strong>Naruto</strong>
+          <small>The path of a ninja</small>
+        </button>
+
+        <button class="anime-card" data-title="One Piece" data-genre="Adventure Fantasy" data-id="one-piece">
+          <div class="poster poster-piece">
+            <span class="poster-symbol">☠</span>
+            <span class="poster-tag">ADVENTURE</span>
+          </div>
+          <span class="card-meta">ADVENTURE · FANTASY</span>
+          <strong>One Piece</strong>
+          <small>Set sail for freedom</small>
+        </button>
+
+        <button class="anime-card" data-title="Attack on Titan" data-genre="Action Drama" data-id="attack-on-titan">
+          <div class="poster poster-titan">
+            <span class="poster-symbol">壁</span>
+            <span class="poster-tag">EPIC</span>
+          </div>
+          <span class="card-meta">ACTION · DRAMA</span>
+          <strong>Attack on Titan</strong>
+          <small>Beyond the walls</small>
+        </button>
+
+      </div>
+
+      <p class="empty-state" id="emptyState" hidden>No anime found. Try another search.</p>
+    </section>
+
+    <section class="section admin-added-section" id="latestEpisodesSection">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">FRESH FROM THE ADMIN</p>
+          <h2>Latest <em>Episodes</em></h2>
+        </div>
+        <span class="section-note">Newly published episodes</span>
+      </div>
+
+      <div class="admin-episode-grid" id="latestEpisodesGrid">
+        <p class="legal-note">Published episodes will appear here.</p>
+      </div>
+    </section>
+
+    <section class="section my-list-section" id="myListSection">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+          <h2>My <em>List</em></h2>
+        </div>
+        <span class="section-note">Saved anime, all in one place</span>
+      </div>
+
+      <div class="anime-grid" id="myListGrid"></div>
+      <p class="empty-state" id="myListEmpty">Your list is empty. Open an anime and tap “My List” to save it here.</p>
+    </section>
+
+    <footer>
+      <a class="brand" href="#" id="footerHome">
+        <span class="brand-emblem">
+          <img src="assets/devan-mark.png" alt="Devan Anime logo">
+        </span>
+        <span class="brand-wordmark">
+          DEVAN <b>ANIME</b>
+          <small>YOUR WORLD. YOUR ANIME.</small>
+        </span>
+      </a>
+
+      <span>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:15px 0;">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="disclaimer.html">Disclaimer</a>
+          <a href="copyright.html">Copyright</a>
+          <a href="admin.html">Admin</a>
+        </div>
+        <p>© 2026 DEVAN ANIME · MADE FOR ANIME FANS</p>
+      </span>
+    </footer>
+
   </main>
-  <script src="admin.js"></script>
+  <main id="detailView" hidden>
+
+    <section class="detail-hero">
+      <button class="back-btn" id="backBtn">← BACK TO DISCOVER</button>
+
+      <div class="detail-layout">
+        <div class="detail-poster" id="detailPoster">
+          <span id="detailSymbol">龍</span>
+        </div>
+
+        <div class="detail-copy">
+          <p class="eyebrow" id="detailEyebrow">FEATURED ANIME</p>
+          <h1 id="detailTitle">Dragon Ball</h1>
+
+          <div class="detail-tags">
+            <span id="detailGenre">ACTION · ADVENTURE</span>
+            <span>ANIME</span>
+            <span>CLASSIC</span>
+          </div>
+
+          <p class="detail-description" id="detailDescription">
+            Follow Goku's journey as he trains, makes friends and faces powerful rivals in search of adventure and greater strength.
+          </p>
+
+          <div class="detail-actions">
+            <button class="primary-btn" id="watchBtn">VIEW WATCH OPTIONS ↗</button>
+            <button class="secondary-btn" id="saveBtn">＋ MY LIST</button>
+          </div>
+
+          <p class="legal-note" id="watchNotice">
+            Watch options will be added when authorized viewing sources are available.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section episode-section" id="dragonBallEpisodes" hidden>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ORIGINAL SERIES · 153 EPISODES</p>
+          <h2>Dragon Ball <em>Seasons</em></h2>
+        </div>
+        <span class="section-note">9 story arcs · 1986 series</span>
+      </div>
+
+      <div class="season-list" id="seasonList"></div>
+
+      <div class="episode-heading">
+        <h3 id="episodeSeasonTitle">Season 1</h3>
+        <span id="episodeCount"></span>
+      </div>
+
+      <div class="episode-detail-panel" id="episodeDetailPanel" hidden>
+        <div class="episode-detail-head">
+          <div>
+            <span class="episode-detail-badge" id="epDetailBadge">EPISODE 1 · SEASON 1</span>
+            <h4 id="epDetailTitle">The Secret of the Dragon Balls</h4>
+          </div>
+          <button class="episode-detail-close" id="closeEpisodeDetailBtn" type="button" aria-label="Close episode details">✕</button>
+        </div>
+
+        <p class="episode-detail-desc" id="epDetailDesc"></p>
+
+        <div class="episode-detail-actions">
+          <button class="episode-watch" id="epDetailWatchBtn" type="button">WATCH EPISODE ↗</button>
+        </div>
+      </div>
+
+      <div class="episode-list" id="episodeList"></div>
+
+      <p class="legal-note">Episode entries and synopses are an index only. Devan Anime does not host video streams.</p>
+    </section>
+
+    <section class="section detail-info">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">GET TO KNOW THE SERIES</p>
+          <h2>Anime <em>Overview</em></h2>
+        </div>
+      </div>
+
+      <div class="info-panel">
+        <h3>About this anime</h3>
+        <p id="detailAbout">A world of adventure, training and unforgettable battles.</p>
+        <div class="info-line"><span>STATUS</span><b>Details coming soon</b></div>
+        <div class="info-line"><span>WATCH</span><b>Authorized sources only</b></div>
+      </div>
+    </section>
+
+    <footer>
+      <a class="brand" href="#" id="footerHome">
+        <span class="brand-emblem">
+          <img src="assets/devan-mark.png" alt="Devan Anime logo">
+        </span>
+        <span class="brand-wordmark">
+          DEVAN <b>ANIME</b>
+          <small>YOUR WORLD. YOUR ANIME.</small>
+        </span>
+      </a>
+      <span>© 2026 DEVAN ANIME · MADE FOR ANIME FANS</span>
+    </footer>
+
+  </main>
+
+  <main id="watchView" hidden>
+
+    <section class="watch-shell">
+
+      <button class="back-btn" onclick="closeWatchPage()">← BACK TO DRAGON BALL</button>
+
+      <p class="eyebrow">DEVAN ANIME · NOW WATCHING</p>
+      <h1>Dragon Ball <em>Watch</em></h1>
+
+      <div class="watch-player" id="watchPlayer">
+
+        <video
+          id="animeVideo"
+          controls
+          playsinline
+          preload="metadata">
+          Your browser does not support HTML video.
+        </video>
+
+        <button class="fullscreen-btn" id="fullscreenBtn" type="button" aria-label="Enter fullscreen">
+          ⛶ FULLSCREEN
+        </button>
+
+      </div>
+
+      <p class="legal-note video-test-note" aria-live="polite">
+        Select a published episode to load its authorized video.
+      </p>
+
+      <div class="watch-meta">
+
+        <p id="watchSeasonLabel">Season 1</p>
+        <h2 id="watchEpisodeTitle">Episode 1</h2>
+        <p class="watch-episode-summary" id="watchEpisodeDescription"></p>
+
+        <div class="episode-navigation">
+          <button id="prevEpisodeBtn" type="button" onclick="changeEpisode(-1)">← PREVIOUS</button>
+          <button id="nextEpisodeBtn" type="button" onclick="changeEpisode(1)">NEXT →</button>
+        </div>
+
+        <div id="watchEpisodeList"></div>
+
+      </div>
+    </section>
+
+  </main>
+  <nav class="mobile-bottom-nav" aria-label="Main navigation">
+    <a href="#" id="mobileHome" class="active"><span>⌂</span><small>Home</small></a>
+    <a href="#discover" id="mobileDiscover"><span>⌕</span><small>Discover</small></a>
+    <a href="#myListSection" id="mobileMyList"><span>☆</span><small>My List</small></a>
+    <a href="#" id="mobileProfile"><span>◉</span><small>Profile</small></a>
+  </nav>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+  <script src="public-episodes.js"></script>
+
 </body>
 </html>
