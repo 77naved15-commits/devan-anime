@@ -1,112 +1,82 @@
-DEVAN ANIME — ADMIN PANEL UPDATE
-=================================
+DEVAN ANIME — WATCHING SYSTEM UPDATE
+===================================
 
-WHAT IS INCLUDED
-----------------
-- index.html, style.css, script.js: your existing website files, preserved and extended.
-- public-episodes.js: loads episodes published from the admin panel onto the homepage.
-- admin.html and admin.js: mobile-friendly, password-protected episode manager.
-- functions/: Cloudflare Pages API routes for login, sessions, and episode management.
-- migrations/0001_create_episodes.sql: creates the Cloudflare D1 episodes table.
+This package extends the supplied Devan Anime project. It keeps the existing
+catalogue, detail pages, styling, and admin login flow while adding named
+alternate direct-video sources per episode, player server switching, exact
+single-episode API lookup, resume progress, and auto-next.
 
-IMPORTANT CURRENT STATUS
-------------------------
-This is the code package. The Admin Panel will NOT save episodes until the Cloudflare
-D1 database, Functions deployment, and two server-side secrets are configured.
+IMPORTANT — MERGE, DO NOT DELETE
+--------------------------------
+The uploaded source package did not contain the site's assets/ folder or
+anime-browse.js. Keep those existing files from the live GitHub repository.
+Do not delete or replace them with this package. Merge the files in this ZIP
+into the matching paths in the full repository.
 
-Your original website was deployed using Cloudflare Pages Direct Upload. The Cloudflare
-dashboard drag-and-drop uploader does not compile the Pages Functions folder. To deploy
-these backend functions, use Wrangler CLI on a computer/terminal, or create a Git-connected
-Cloudflare Pages project. Cloudflare says an existing Direct Upload Pages project cannot
-be switched to Git integration later. Do not delete your current live project.
+WHAT CHANGED
+------------
+- index.html: adds a video-server selector below the player.
+- script.js: loads an exact anime/episode record, switches named video sources,
+  remembers playback position in this browser, and advances to the next episode
+  when the current video ends (when the next episode is within the known range).
+- admin.html/admin.js: admin can add up to 8 alternate servers per episode.
+- functions/api/admin/episodes/: saves and returns the alternate source list.
+- functions/api/episodes.js: returns parsed source lists and supports exact lookup:
+  /api/episodes?anime_id=dragon-ball&episode_number=1
+- migrations/0003_add_video_sources.sql: adds the video_sources JSON-text column.
 
-The easiest supported route is usually to create a NEW Git-connected Pages project from
-a GitHub repository, test it, then decide whether to move your domain/production traffic.
-Alternatively, deploy this existing Direct Upload project using Wrangler CLI.
+ALTERNATE SERVER ENTRY FORMAT
+-----------------------------
+In Admin, enter one source per line:
+Server 1 | https://your-authorized-host.example/episode.mp4
+Server 2 | https://another-authorized-host.example/episode.mp4
 
-SETUP REQUIRED
---------------
-1. Keep your existing assets/ folder beside index.html.
-   This upload did not include the assets folder, so this ZIP does not replace it.
-   Keep the logo and anime images already used by your site.
+Use HTTPS direct media URLs that you own or are authorized to use. The built-in
+HTML video player supports formats/codecs supported by the visitor's browser,
+commonly MP4/H.264 and WebM. This update does not make arbitrary web pages or
+embed-only URLs playable, and it does not discover or provide anime streams.
 
-2. Create a Cloudflare D1 database named:
-   devan-anime-db
-
-3. Open the D1 database's Console in Cloudflare and run the complete contents of:
-   migrations/0001_create_episodes.sql
-
-4. In your Cloudflare Pages project's Settings > Functions > D1 database bindings,
-   add a binding:
-   Variable name: DB
-   Database: devan-anime-db
-
-5. In the Pages project's Settings > Variables and Secrets, add these Production secrets:
-   ADMIN_PASSWORD = choose a strong, private admin password
-   SESSION_SECRET = a long random secret (at least 32 random characters)
-   Do not put either secret in HTML or JavaScript files. Do not share them in chat.
-
-6. Deploy the complete project including the functions/ folder.
-   Drag-and-drop deployment in the Cloudflare dashboard does not compile Pages Functions.
-   Use Wrangler CLI or a Git-connected Pages deployment. If you choose GitHub, keep the
-   repository private and include the functions/ and migrations/ folders.
-
-7. After deployment, open:
-   https://YOUR-SITE/admin.html
-   Log in using the ADMIN_PASSWORD secret.
-
-HOW TO USE
-----------
-- Choose an anime.
-- Enter its episode number and title.
-- Add a short description if desired.
-- Add optional HTTPS thumbnail and authorized video URLs.
-- Choose Published or Draft.
-- Tap SAVE EPISODE.
-- Published episodes appear in the homepage's Latest Episodes section.
-- Use EDIT or DELETE from the Episode Library to manage entries.
-
-SUPPORTED ANIME IDS
+DATABASE MIGRATIONS
 -------------------
-Dragon Ball: dragon-ball
-Naruto: naruto
-One Piece: one-piece
-Attack on Titan: attack-on-titan
+Run migrations in order only if they have not already been applied:
+1. 0001_create_episodes.sql — new database only.
+2. 0002_allow_dynamic_anime_ids.sql — if the earlier restricted table exists.
+3. 0003_add_video_sources.sql — required for this update.
 
-VIDEO / COPYRIGHT NOTE
-----------------------
-Only add video links you own or are authorized to use. The current Dragon Ball player
-in the original site still contains a sample flower test clip; it is not a real anime
-episode. This first admin update displays a published video link as an external link
-in the Latest Episodes shelf. It does not replace the existing sample player or host
-anime video files.
+If 0001 and 0002 were already applied to your existing database, run ONLY
+0003_add_video_sources.sql. Do not rerun earlier migrations.
 
-SECURITY NOTES
---------------
-- Admin login uses an HttpOnly, Secure, SameSite=Strict session cookie.
-- Admin API endpoints require a valid signed session.
-- Password and signing secret must be configured as Cloudflare secrets.
-- Use a strong, unique password and keep it private.
-- This is a first admin version; test it on a preview deployment before moving live traffic.
+DEPLOYMENT
+----------
+Merge these files into the complete GitHub repository, preserving assets/ and
+any other existing site files. Commit and push. Cloudflare Pages should deploy
+from the connected Git repository. Ensure the existing D1 binding is named DB.
+Keep ADMIN_PASSWORD and SESSION_SECRET as Cloudflare secrets; never put them
+in frontend files or share them in chat.
 
-PRESERVED PROJECT FEATURES
---------------------------
-Existing home/detail/watch views, search, genre filters, watchlist, Dragon Ball
-153-episode static index, episode details, episode navigation, mobile navigation,
-and current design styles are retained in the source files.
+TESTING AFTER DEPLOY
+--------------------
+1. Open /admin.html and sign in.
+2. Add or edit one test episode that you own or are authorized to stream.
+3. Put its primary URL in PRIMARY VIDEO URL and optional alternate URLs in
+   ALTERNATE SERVERS using the format above.
+4. Publish it and open the matching anime episode in the watch page.
+5. If there are at least two valid sources, VIDEO SERVER selector appears.
+6. Try each source. A URL can still fail if the host blocks playback/CORS,
+   requires cookies, uses an unsupported codec, or is not a direct media URL.
 
-If a deployment error occurs, do not delete the current live site. Keep a backup of
-the old files and share the exact Cloudflare error message for troubleshooting.
+LIMITATIONS
+-----------
+- This is not a provider-wide catalogue-to-video resolver. Metadata/catalogue
+  availability does not mean a playable stream exists.
+- It does not scrape AnimeRulz, AniWatch, or other unauthorized sources.
+- Auto-next follows the current episode numbering and known episode count.
+- Playback resume is stored locally in the same browser/device.
+- HLS/DASH and iframe-only providers need a separate authorized integration and
+  player library; they are not included in this direct-video update.
 
-
-DEC 29 UPDATE — AUTOMATIC EPISODE GUIDE
----------------------------------------
-The updated index.html/style.css/script.js add a shared episode guide for the automatically loaded anime catalogue. AniList MAL IDs are used to retrieve episode metadata from Tenrai API (https://api.tenrai.org/v1). Tenrai follows the Jikan v4 response schema; the old public Jikan endpoint was discontinued on 1 Oct 2026.
-
-The admin form now accepts any safe anime ID, not only the original four. Open an anime on the public website, then open Admin; the last selected anime ID is remembered automatically. The API validates the ID format. Keep the exact ID when saving episodes (for example, anilist-12345).
-
-The player checks /api/episodes for a published authorized video with the exact anime_id and episode_number. Public metadata APIs provide episode names/numbers, not playable anime files. Add only videos you own or are authorized to use.
-
-The episode metadata service does not reliably provide TV season/arc groupings. Dragon Ball keeps its existing custom 9-saga index; other anime show an episode guide rather than fabricated seasons.
-
-Keep your existing assets/ and anime-browse.js if present. Do not remove Cloudflare D1 bindings or secrets.
+TESTS RUN
+---------
+- JavaScript syntax checks passed for updated browser and API files.
+- SQLite migration chain tested from the included 0001 + 0002 + 0003 scripts.
+- Dynamic anime ID insert and video_sources column verified.
