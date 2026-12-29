@@ -1250,23 +1250,12 @@ async function loadGenericAnimeVideo(animeId, episodeNumber) {
   const note = document.querySelector(".video-test-note");
   try {
     if (note) note.textContent = "Checking for a published authorized video…";
-    const response = await fetch("/api/episodes", { cache: "no-store" });
+    const response = await fetch(`/api/episodes?anime_id=${encodeURIComponent(animeId)}&episode_number=${encodeURIComponent(episodeNumber)}`, { cache: "no-store" });
     if (!response.ok) throw new Error("No published video is available for this title yet.");
     const data = await response.json();
-    const episode = (data.episodes || []).find(entry =>
-      String(entry.anime_id || "").toLowerCase() === String(animeId).toLowerCase() &&
-      Number(entry.episode_number) === Number(episodeNumber)
-    );
+    const episode = (data.episodes || [])[0];
     if (requestId !== videoLoadRequest) return;
-    if (!episode?.video_url) {
-      animeVideo.pause(); animeVideo.removeAttribute("src"); animeVideo.load();
-      if (note) note.textContent = "Episode details are available, but no authorized video has been published for this episode yet.";
-      return;
-    }
-    const url = new URL(episode.video_url, location.origin);
-    if (!/^https?:$/.test(url.protocol)) throw new Error("Invalid video URL.");
-    animeVideo.pause(); animeVideo.src = url.href; animeVideo.load();
-    if (note) note.textContent = "AUTHORIZED EPISODE VIDEO";
+    setEpisodeVideoSources(episode);
   } catch (error) {
     if (requestId !== videoLoadRequest) return;
     animeVideo.pause(); animeVideo.removeAttribute("src"); animeVideo.load();
@@ -1341,6 +1330,68 @@ document.getElementById("nextEpisodeBtn")?.addEventListener("click", () => {
   else changeGenericEpisode(1);
 });
 
+
+let activeEpisodeSources = [];
+function setEpisodeVideoSources(episode) {
+  const selector = document.getElementById("watchServerSelect");
+  const row = document.getElementById("watchServerRow");
+  const note = document.querySelector(".video-test-note");
+  const raw = Array.isArray(episode?.video_sources) ? episode.video_sources : [];
+  const sources = raw.filter(source => source && typeof source.url === "string" && /^https:\/\/[^\s]+$/i.test(source.url));
+  if (episode?.video_url && /^https:\/\/[^\s]+$/i.test(episode.video_url) && !sources.some(source => source.url === episode.video_url)) {
+    sources.unshift({ name: "Primary server", url: episode.video_url });
+  }
+  activeEpisodeSources = sources;
+  if (selector) {
+    selector.replaceChildren();
+    sources.forEach((source, index) => {
+      const option = document.createElement("option");
+      option.value = String(index); option.textContent = source.name || `Server ${index + 1}`;
+      selector.append(option);
+    });
+  }
+  if (row) row.hidden = sources.length < 2;
+  if (!sources.length) {
+    if (animeVideo) { animeVideo.pause(); animeVideo.removeAttribute("src"); animeVideo.load(); }
+    if (note) note.textContent = "Episode details are available, but no authorized video server is configured.";
+    return false;
+  }
+  playEpisodeSource(0);
+  return true;
+}
+function playEpisodeSource(index) {
+  const source = activeEpisodeSources[Number(index)];
+  if (!source || !animeVideo) return;
+  animeVideo.pause(); animeVideo.removeAttribute("src");
+  animeVideo.src = source.url; animeVideo.load();
+  const animeId = activeAnimeId || "dragon-ball";
+  const episodeNumber = animeId === "dragon-ball" ? currentWatchEpisode : currentGenericEpisode;
+  const progressKey = `devan-watch-${animeId}-${episodeNumber}`;
+  animeVideo.addEventListener("loadedmetadata", () => {
+    try {
+      const saved = Number(localStorage.getItem(progressKey) || 0);
+      if (saved > 5 && saved < animeVideo.duration - 10) animeVideo.currentTime = saved;
+    } catch {}
+  }, { once: true });
+  const note = document.querySelector(".video-test-note");
+  if (note) note.textContent = `VIDEO SOURCE: ${source.name || `Server ${Number(index) + 1}`} · If it fails, try another server.`;
+}
+animeVideo?.addEventListener("timeupdate", () => {
+  const animeId = activeAnimeId || "dragon-ball";
+  const episodeNumber = animeId === "dragon-ball" ? currentWatchEpisode : currentGenericEpisode;
+  if (!episodeNumber || !Number.isFinite(animeVideo.currentTime)) return;
+  try { localStorage.setItem(`devan-watch-${animeId}-${episodeNumber}`, String(Math.floor(animeVideo.currentTime))); } catch {}
+});
+animeVideo?.addEventListener("ended", () => {
+  if (activeAnimeId === "dragon-ball") {
+    if (currentWatchEpisode < getTotalEpisodes()) changeEpisode(1);
+  } else {
+    const count = Number(descriptions[activeAnimeId]?.episodeCount || 0);
+    if (count > 0 && currentGenericEpisode < count) changeGenericEpisode(1);
+  }
+});
+document.getElementById("watchServerSelect")?.addEventListener("change", event => playEpisodeSource(event.target.value));
+
 let videoLoadRequest = 0;
 
 async function loadDragonBallVideo(episodeNumber) {
@@ -1352,7 +1403,7 @@ async function loadDragonBallVideo(episodeNumber) {
   try {
     if (note) note.textContent = "Loading episode...";
 
-    const response = await fetch("/api/episodes", {
+    const response = await fetch(`/api/episodes?anime_id=dragon-ball&episode_number=${encodeURIComponent(episodeNumber)}`, {
       cache: "no-store"
     });
 
@@ -1362,48 +1413,15 @@ async function loadDragonBallVideo(episodeNumber) {
 
     const data = await response.json();
 
-    const episode = (data.episodes || []).find(item =>
-      String(item.anime_id).toLowerCase() === "dragon-ball" &&
-      Number(item.episode_number) === Number(episodeNumber)
-    );
+    const episode = (data.episodes || [])[0];
 
     if (requestId !== videoLoadRequest) return;
 
-    if (!episode || !episode.video_url) {
-      animeVideo.pause();
-      animeVideo.removeAttribute("src");
-
-      animeVideo.querySelectorAll("source").forEach(source => {
-        source.remove();
-      });
-
-      animeVideo.load();
-
-      if (note) {
-        note.textContent = "This episode has no published video yet.";
-      }
-
+    if (!episode) {
+      setEpisodeVideoSources(null);
       return;
     }
-
-    const videoUrl = new URL(episode.video_url, location.origin);
-
-    if (!["https:", "http:"].includes(videoUrl.protocol)) {
-      throw new Error("Invalid video URL");
-    }
-
-    animeVideo.pause();
-
-    animeVideo.querySelectorAll("source").forEach(source => {
-      source.remove();
-    });
-
-    animeVideo.src = videoUrl.href;
-    animeVideo.load();
-
-    if (note) {
-      note.textContent = "AUTHORIZED EPISODE VIDEO";
-    }
+    setEpisodeVideoSources(episode);
 
   } catch (error) {
     if (requestId !== videoLoadRequest) return;
