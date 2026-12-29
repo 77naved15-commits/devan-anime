@@ -1,28 +1,11 @@
+import { json } from "./admin/_auth.js";
 export async function onRequestGet({ env }) {
   try {
-    const result = await env.DB.prepare(
-      `SELECT
-        id,
-        anime_id,
-        episode_number,
-        title,
-        description,
-        thumbnail_url,
-        video_url
-      FROM episodes
-      WHERE LOWER(status) = 'published'
-      ORDER BY anime_id, episode_number`
+    const { results = [] } = await env.DB.prepare(
+      "SELECT id, anime_id, episode_number, title, description, thumbnail_url, video_url, created_at FROM episodes WHERE status='published' ORDER BY created_at DESC, id DESC LIMIT 60"
     ).all();
-
-    return Response.json({
-      success: true,
-      episodes: result.results
-    });
-
-  } catch (error) {
-    return Response.json({
-      success: false,
-      message: "Could not load episodes"
-    }, { status: 500 });
+    return json({ episodes: results }, 200, { "Cache-Control": "public, max-age=60" });
+  } catch {
+    return json({ episodes: [], setup: false }, 200, { "Cache-Control": "no-store" });
   }
 }
