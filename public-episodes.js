@@ -57,4 +57,4 @@
     note.textContent = "Episode library will be available after the admin database is configured.";
     grid.replaceChildren(note);
   }
-})(); 
+})();
