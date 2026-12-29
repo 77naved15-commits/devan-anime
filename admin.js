@@ -66,6 +66,7 @@ function episodePayload() {
     description: fieldValue("episodeDescription"),
     thumbnail_url: fieldValue("thumbnailUrl"),
     video_url: fieldValue("videoUrl"),
+    video_sources_text: fieldValue("videoSources"),
     status: fieldValue("episodeStatus")
   };
 }
@@ -120,6 +121,7 @@ function startEdit(item) {
   document.getElementById("episodeDescription").value = item.description || "";
   document.getElementById("thumbnailUrl").value = item.thumbnail_url || "";
   document.getElementById("videoUrl").value = item.video_url || "";
+  document.getElementById("videoSources").value = (Array.isArray(item.video_sources) ? item.video_sources : []).map(source => `${source.name} | ${source.url}`).join("\n");
   document.getElementById("episodeStatus").value = item.status;
   document.getElementById("formHeading").textContent = "EDIT EPISODE";
   document.getElementById("saveEpisodeBtn").textContent = "SAVE CHANGES";
