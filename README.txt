@@ -97,3 +97,16 @@ and current design styles are retained in the source files.
 
 If a deployment error occurs, do not delete the current live site. Keep a backup of
 the old files and share the exact Cloudflare error message for troubleshooting.
+
+
+DEC 29 UPDATE — AUTOMATIC EPISODE GUIDE
+---------------------------------------
+The updated index.html/style.css/script.js add a shared episode guide for the automatically loaded anime catalogue. AniList MAL IDs are used to retrieve episode metadata from Tenrai API (https://api.tenrai.org/v1). Tenrai follows the Jikan v4 response schema; the old public Jikan endpoint was discontinued on 1 Oct 2026.
+
+The admin form now accepts any safe anime ID, not only the original four. Open an anime on the public website, then open Admin; the last selected anime ID is remembered automatically. The API validates the ID format. Keep the exact ID when saving episodes (for example, anilist-12345).
+
+The player checks /api/episodes for a published authorized video with the exact anime_id and episode_number. Public metadata APIs provide episode names/numbers, not playable anime files. Add only videos you own or are authorized to use.
+
+The episode metadata service does not reliably provide TV season/arc groupings. Dragon Ball keeps its existing custom 9-saga index; other anime show an episode guide rather than fabricated seasons.
+
+Keep your existing assets/ and anime-browse.js if present. Do not remove Cloudflare D1 bindings or secrets.
