@@ -37,10 +37,11 @@
       background: #000;
     }
 
-    .video-test-note {
-      margin-top: 12px;
-      text-align: center;
-    }
+    .video-test-note { margin-top: 12px; text-align: center; }
+    .watch-server-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:12px 0; }
+    .watch-server-row[hidden] { display:none; }
+    .watch-server-row label { color:#c9a5ff; font:700 11px Orbitron,sans-serif; letter-spacing:.08em; }
+    .watch-server-row select { min-width:180px; max-width:100%; padding:10px 12px; color:#fff; background:#171326; border:1px solid #8b5bc2; border-radius:9px; }
 
     .universe-section { padding-top: 8px; }
     .universe-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
@@ -454,6 +455,10 @@
         </button>
 
       </div>
+      <div class="watch-server-row" id="watchServerRow" hidden>
+        <label for="watchServerSelect">VIDEO SERVER</label>
+        <select id="watchServerSelect" aria-label="Choose video server"></select>
+      </div>
 
       <p class="legal-note video-test-note" aria-live="polite">
         Select an episode to check for an authorized video.
@@ -486,8 +491,8 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="script.js?v=20261229-episodes1" defer></script>
-  <script src="public-episodes.js?v=20261229-episodes1" defer></script>
+  <script src="script.js?v=20261229-watchapi2" defer></script>
+  <script src="public-episodes.js?v=20261229-watchapi2" defer></script>
   <script src="anime-browse.js?v=1" defer></script>
 <!-- DEVAN ANIME 320x50 BANNER -->
 <script>
