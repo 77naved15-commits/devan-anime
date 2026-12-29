@@ -68,8 +68,14 @@
               <input id="thumbnailUrl" type="url" placeholder="https://example.com/thumbnail.jpg">
             </div>
             <div class="admin-field full">
-              <label for="videoUrl">AUTHORIZED VIDEO URL (HTTPS)</label>
-              <input id="videoUrl" type="url" placeholder="Paste a video URL you own or are authorized to use">
+              <label for="videoUrl">PRIMARY VIDEO URL (HTTPS)</label>
+              <input id="videoUrl" type="url" placeholder="https://your-authorized-host/episode.mp4">
+            </div>
+            <div class="admin-field full">
+              <label for="videoSources">ALTERNATE SERVERS (one per line)</label>
+              <textarea id="videoSources" rows="4" placeholder="Server 1 | https://your-authorized-host/episode.mp4
+Server 2 | https://another-authorized-host/episode.mp4"></textarea>
+              <small>Only add video URLs you own or are authorized to use. Direct MP4/WebM URLs are supported by the built-in player.</small>
             </div>
             <div class="admin-field">
               <label for="episodeStatus">VISIBILITY</label>
