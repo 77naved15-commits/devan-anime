@@ -1,6 +1,5 @@
 import { json, requireAdmin } from "../_auth.js";
 
-const allowedAnime = new Set(["dragon-ball", "naruto", "one-piece", "attack-on-titan"]);
 function clean(value, max) {
   return String(value ?? "").trim().slice(0, max);
 }
@@ -12,7 +11,7 @@ function validate(body) {
   const thumbnail_url = clean(body.thumbnail_url, 1000);
   const video_url = clean(body.video_url, 1000);
   const status = body.status === "draft" ? "draft" : "published";
-  if (!allowedAnime.has(anime_id)) return { error: "Choose a valid anime." };
+  if (!/^[a-z0-9][a-z0-9-]{1,39}$/i.test(anime_id)) return { error: "Enter a valid anime ID from the catalogue." };
   if (!Number.isInteger(episode_number) || episode_number < 1 || episode_number > 99999) return { error: "Episode number must be a positive whole number." };
   if (!title) return { error: "Episode title is required." };
   for (const value of [thumbnail_url, video_url]) {
