@@ -996,6 +996,13 @@ const WATCHLIST_KEY = "devanAnimeWatchlist";
 let activeDragonBallSeason = 0;
 let currentWatchEpisode = 1;
 let selectedDetailEpisode = null;
+let activeAnimeId = "dragon-ball";
+let currentGenericEpisode = 1;
+let currentGenericEpisodeTitle = "";
+let genericEpisodePage = 1;
+let genericEpisodeHasNext = false;
+let genericEpisodeLoading = false;
+let genericEpisodeCache = new Map();
 let activeGenre = "All";
 let searchTerm = "";
 
@@ -1078,13 +1085,22 @@ function openDetail(id, addHistory = true) {
   document.getElementById("detailDescription").textContent = item.description;
   document.getElementById("detailAbout").textContent = item.about;
 
+  activeAnimeId = id;
+  try { localStorage.setItem("devanAnimeCurrentId", id); } catch {}
   const episodeSection = document.getElementById("dragonBallEpisodes");
+  const genericSection = document.getElementById("genericEpisodes");
   if (episodeSection) episodeSection.hidden = id !== "dragon-ball";
+  if (genericSection) genericSection.hidden = id === "dragon-ball";
 
   if (id === "dragon-ball") {
     activeDragonBallSeason = 0;
     closeEpisodeDetail();
     renderDragonBallSeasons();
+  }
+
+  if (id !== "dragon-ball") {
+    genericEpisodePage = 1;
+    renderGenericEpisodeGuide(id, true);
   }
 
   const poster = document.getElementById("detailPoster");
@@ -1119,6 +1135,175 @@ function getTotalEpisodes() {
   return dragonBallSeasons.reduce((total, season) => total + season.count, 0);
 }
 
+// Generic episode index: Jikan supplies episode metadata only; it never supplies video streams.
+function getGenericEpisodeCacheKey(animeId) { return String(animeId || ""); }
+
+async function fetchGenericEpisodes(animeId, page = 1, force = false) {
+  const item = descriptions[animeId];
+  if (!item || !item.malId) throw new Error("Episode metadata is not available for this title yet.");
+  const key = getGenericEpisodeCacheKey(animeId);
+  const cached = genericEpisodeCache.get(key) || { episodes: [], pages: new Set(), hasNext: true };
+  if (cached.pages.has(page) && !force) return cached;
+  const response = await fetch(`https://api.tenrai.org/v1/anime/${item.malId}/episodes?page=${page}`, {
+    headers: { "Accept": "application/json" }
+  });
+  if (!response.ok) throw new Error(`Episode catalogue request failed (${response.status}).`);
+  const result = await response.json();
+  const received = Array.isArray(result.data) ? result.data : [];
+  const merged = page === 1 ? received : [...cached.episodes, ...received];
+  const nextCache = {
+    episodes: merged,
+    pages: new Set([...cached.pages, page]),
+    hasNext: Boolean(result.pagination?.has_next_page)
+  };
+  genericEpisodeCache.set(key, nextCache);
+  return nextCache;
+}
+
+async function renderGenericEpisodeGuide(animeId, reset = false) {
+  const list = document.getElementById("genericEpisodeList");
+  const status = document.getElementById("genericEpisodeStatus");
+  const count = document.getElementById("genericEpisodeCount");
+  const more = document.getElementById("loadMoreGenericEpisodes");
+  const item = descriptions[animeId];
+  if (!list || !item) return;
+  if (reset) {
+    list.replaceChildren();
+    genericEpisodePage = 1;
+    if (status) status.textContent = "Loading episode information…";
+    if (count) count.textContent = "Fetching episode titles and numbering…";
+    if (more) more.hidden = true;
+  }
+  if (genericEpisodeLoading) return;
+  genericEpisodeLoading = true;
+  try {
+    const data = await fetchGenericEpisodes(animeId, genericEpisodePage, reset);
+    if (activeAnimeId !== animeId) return;
+    const episodes = data.episodes || [];
+    list.replaceChildren();
+    if (!episodes.length) {
+      if (status) status.textContent = "No episode entries found.";
+      if (count) count.textContent = "This title may not have a public episode list yet.";
+      return;
+    }
+    episodes.forEach(ep => {
+      const row = document.createElement("div");
+      row.className = "episode-row";
+      const number = document.createElement("span");
+      number.className = "episode-number";
+      number.textContent = String(ep.mal_id || ep.episode || "—").padStart(2, "0");
+      const copy = document.createElement("div");
+      copy.className = "episode-copy";
+      const title = document.createElement("strong");
+      title.textContent = ep.title || ep.title_romanji || `Episode ${ep.mal_id || ""}`;
+      const meta = document.createElement("small");
+      meta.textContent = `EPISODE ${ep.mal_id || "—"}${ep.aired ? ` · ${new Date(ep.aired).toLocaleDateString()}` : ""}`;
+      const summary = document.createElement("p");
+      summary.className = "episode-summary";
+      summary.textContent = ep.synopsis || (ep.filler ? "Filler episode" : ep.recap ? "Recap episode" : "Episode listing from MyAnimeList catalogue.");
+      copy.append(title, meta, summary);
+      const actions = document.createElement("div");
+      actions.className = "episode-actions";
+      const watch = document.createElement("button");
+      watch.className = "episode-watch";
+      watch.type = "button";
+      watch.textContent = "OPEN PLAYER ↗";
+      watch.addEventListener("click", () => openGenericWatchPage(animeId, Number(ep.mal_id || ep.episode || 1), true, ep.title || ep.title_romanji || ""));
+      actions.appendChild(watch);
+      row.append(number, copy, actions);
+      list.appendChild(row);
+    });
+    genericEpisodeHasNext = data.hasNext;
+    if (status) status.textContent = `${episodes.length} episode entries loaded`;
+    if (count) count.textContent = item.episodeCount ? `Catalogue reports ${item.episodeCount} episodes · Showing available episode entries` : "Showing available episode entries";
+    if (more) more.hidden = !genericEpisodeHasNext;
+  } catch (error) {
+    if (status) status.textContent = "Episode list could not be loaded.";
+    if (count) count.textContent = error.message || "Please try again later.";
+    if (more) more.hidden = true;
+    if (!list.children.length) {
+      const note = document.createElement("p");
+      note.className = "legal-note";
+      note.textContent = "This title has no linked MyAnimeList episode index yet. You can still add authorized episode video links from the Devan Anime admin panel.";
+      list.appendChild(note);
+    }
+  } finally {
+    genericEpisodeLoading = false;
+  }
+}
+
+function openGenericWatchPage(animeId, episodeNumber, addHistory = true, episodeTitle = "") {
+  const item = descriptions[animeId];
+  if (!item) return;
+  activeAnimeId = animeId;
+  currentGenericEpisode = Number(episodeNumber) || 1;
+  currentGenericEpisodeTitle = episodeTitle || (genericEpisodeCache.get(getGenericEpisodeCacheKey(animeId))?.episodes || []).find(ep => Number(ep.mal_id) === currentGenericEpisode)?.title || "";
+  setVisiblePage("watch");
+  renderGenericWatchPage();
+  if (addHistory) history.pushState({ page: "generic-watch", id: animeId, episode: currentGenericEpisode }, "", `#${animeId}-watch-${currentGenericEpisode}`);
+  window.scrollTo(0, 0);
+}
+
+async function loadGenericAnimeVideo(animeId, episodeNumber) {
+  if (!animeVideo) return;
+  const requestId = ++videoLoadRequest;
+  const note = document.querySelector(".video-test-note");
+  try {
+    if (note) note.textContent = "Checking for a published authorized video…";
+    const response = await fetch("/api/episodes", { cache: "no-store" });
+    if (!response.ok) throw new Error("No published video is available for this title yet.");
+    const data = await response.json();
+    const episode = (data.episodes || []).find(entry =>
+      String(entry.anime_id || "").toLowerCase() === String(animeId).toLowerCase() &&
+      Number(entry.episode_number) === Number(episodeNumber)
+    );
+    if (requestId !== videoLoadRequest) return;
+    if (!episode?.video_url) {
+      animeVideo.pause(); animeVideo.removeAttribute("src"); animeVideo.load();
+      if (note) note.textContent = "Episode details are available, but no authorized video has been published for this episode yet.";
+      return;
+    }
+    const url = new URL(episode.video_url, location.origin);
+    if (!/^https?:$/.test(url.protocol)) throw new Error("Invalid video URL.");
+    animeVideo.pause(); animeVideo.src = url.href; animeVideo.load();
+    if (note) note.textContent = "AUTHORIZED EPISODE VIDEO";
+  } catch (error) {
+    if (requestId !== videoLoadRequest) return;
+    animeVideo.pause(); animeVideo.removeAttribute("src"); animeVideo.load();
+    if (note) note.textContent = error.message || "No authorized video has been published yet.";
+  }
+}
+
+function renderGenericWatchPage() {
+  const item = descriptions[activeAnimeId];
+  if (!item) return;
+  const title = document.getElementById("watchAnimeTitle");
+  const epTitle = document.getElementById("watchEpisodeTitle");
+  const season = document.getElementById("watchSeasonLabel");
+  const desc = document.getElementById("watchEpisodeDescription");
+  const list = document.getElementById("watchEpisodeList");
+  if (title) title.textContent = item.title;
+  if (epTitle) epTitle.textContent = currentGenericEpisodeTitle ? `Ep ${currentGenericEpisode}: ${currentGenericEpisodeTitle}` : `Episode ${currentGenericEpisode}`;
+  if (season) season.textContent = "Series episode";
+  if (desc) desc.textContent = "Episode metadata is provided by the public catalogue. Playback requires an authorized video link.";
+  if (list) list.replaceChildren();
+  const prev = document.getElementById("prevEpisodeBtn");
+  const next = document.getElementById("nextEpisodeBtn");
+  if (prev) prev.disabled = currentGenericEpisode <= 1;
+  const knownCount = Number(item.episodeCount || 0);
+  if (next) next.disabled = knownCount > 0 && currentGenericEpisode >= knownCount;
+  loadGenericAnimeVideo(activeAnimeId, currentGenericEpisode);
+}
+
+function changeGenericEpisode(direction) {
+  const next = currentGenericEpisode + Number(direction);
+  if (next < 1) return;
+  const item = descriptions[activeAnimeId];
+  if (item?.episodeCount && next > Number(item.episodeCount)) return;
+  const nextTitle = (genericEpisodeCache.get(getGenericEpisodeCacheKey(activeAnimeId))?.episodes || []).find(ep => Number(ep.mal_id) === next)?.title || "";
+  openGenericWatchPage(activeAnimeId, next, true, nextTitle);
+}
+
 function openWatchPage(ep, addHistory = true) {
   const episode = Number(ep);
   if (!Number.isInteger(episode) || episode < 1 || episode > getTotalEpisodes()) return;
@@ -1134,10 +1319,10 @@ function openWatchPage(ep, addHistory = true) {
 }
 
 function closeWatchPage() {
-  if (history.state && history.state.page === "watch") {
+  if (history.state && (history.state.page === "watch" || history.state.page === "generic-watch")) {
     history.back();
   } else {
-    openDetail("dragon-ball");
+    openDetail(activeAnimeId || "dragon-ball");
   }
 }
 
@@ -1146,6 +1331,16 @@ function changeEpisode(direction) {
   if (nextEpisode < 1 || nextEpisode > getTotalEpisodes()) return;
   openWatchPage(nextEpisode);
 }
+
+document.getElementById("prevEpisodeBtn")?.addEventListener("click", () => {
+  if (activeAnimeId === "dragon-ball") changeEpisode(-1);
+  else changeGenericEpisode(-1);
+});
+document.getElementById("nextEpisodeBtn")?.addEventListener("click", () => {
+  if (activeAnimeId === "dragon-ball") changeEpisode(1);
+  else changeGenericEpisode(1);
+});
+
 let videoLoadRequest = 0;
 
 async function loadDragonBallVideo(episodeNumber) {
@@ -1229,6 +1424,8 @@ async function loadDragonBallVideo(episodeNumber) {
   }
 }
 function renderWatchPage() {
+  const watchTitle = document.getElementById("watchAnimeTitle");
+  if (watchTitle) watchTitle.textContent = "Dragon Ball";
   const details = getDragonBallEpisodeDetails(currentWatchEpisode);
   const seasonIndex = dragonBallSeasons.findIndex(season =>
     currentWatchEpisode >= season.start &&
@@ -1324,6 +1521,15 @@ function renderDragonBallSeasons() {
   });
 }
 
+document.getElementById("refreshGenericEpisodes")?.addEventListener("click", () => {
+  if (activeAnimeId && activeAnimeId !== "dragon-ball") renderGenericEpisodeGuide(activeAnimeId, true);
+});
+document.getElementById("loadMoreGenericEpisodes")?.addEventListener("click", () => {
+  if (genericEpisodeLoading || !genericEpisodeHasNext) return;
+  genericEpisodePage += 1;
+  renderGenericEpisodeGuide(activeAnimeId, false);
+});
+
 document.getElementById("closeEpisodeDetailBtn")?.addEventListener("click", closeEpisodeDetail);
 document.getElementById("epDetailWatchBtn")?.addEventListener("click", event => {
   const ep = Number(event.currentTarget.dataset.episode || selectedDetailEpisode || 1);
@@ -1417,7 +1623,10 @@ document.querySelectorAll("#footerHome").forEach(footerHome => {
 });
 
 const watchBtn = document.getElementById("watchBtn");
-if (watchBtn) watchBtn.addEventListener("click", () => openWatchPage(1));
+if (watchBtn) watchBtn.addEventListener("click", () => {
+  if (activeAnimeId === "dragon-ball") openWatchPage(1);
+  else openGenericWatchPage(activeAnimeId, 1);
+});
 
 const saveBtn = document.getElementById("saveBtn");
 if (saveBtn) saveBtn.addEventListener("click", () => {
@@ -1586,9 +1795,16 @@ document.addEventListener("fullscreenchange", () => {
 window.addEventListener("popstate", event => {
   const state = event.state;
   if (state && state.page === "watch") {
+    activeAnimeId = "dragon-ball";
     currentWatchEpisode = state.episode || 1;
     setVisiblePage("watch");
     renderWatchPage();
+  } else if (state && state.page === "generic-watch") {
+    activeAnimeId = state.id;
+    currentGenericEpisode = state.episode || 1;
+    currentGenericEpisodeTitle = (genericEpisodeCache.get(getGenericEpisodeCacheKey(activeAnimeId))?.episodes || []).find(ep => Number(ep.mal_id) === currentGenericEpisode)?.title || "";
+    setVisiblePage("watch");
+    renderGenericWatchPage();
   } else if (state && state.page === "detail") {
     openDetail(state.id, false);
   } else {
@@ -1638,6 +1854,7 @@ async function loadAutomaticAnimeCatalogue(forceReload = false) {
     Page(page: $page, perPage: $perPage) {
       media(type: ANIME, sort: TRENDING_DESC, isAdult: false) {
         id
+        idMal
         title { romaji english }
         description(asHtml: false)
         coverImage { extraLarge large }
@@ -1647,6 +1864,7 @@ async function loadAutomaticAnimeCatalogue(forceReload = false) {
         seasonYear
         format
       }
+      pageInfo { hasNextPage }
     }
   }`;
 
@@ -1691,7 +1909,10 @@ async function loadAutomaticAnimeCatalogue(forceReload = false) {
         symbol: "✦",
         description,
         about: `${anime.format || "Anime"}${anime.seasonYear ? ` · ${anime.seasonYear}` : ""}${anime.episodes ? ` · ${anime.episodes} episodes` : ""}. Anime information and poster supplied by AniList. Video availability depends on authorized viewing sources.`,
-        posterImage
+        posterImage,
+        malId: anime.idMal || null,
+        episodeCount: anime.episodes || null,
+        dataSource: "anilist"
       };
 
       const card = document.createElement("article");
@@ -1744,11 +1965,11 @@ async function loadAutomaticAnimeCatalogue(forceReload = false) {
   } catch (error) {
     console.warn("AniList catalogue request failed; trying backup catalogue:", error);
     try {
-      // Backup source: Jikan's public MyAnimeList catalogue API.
+      // Backup source: Tenrai public MyAnimeList catalogue API (Jikan public API was discontinued).
       const backupItems = [];
       for (let page = 1; page <= 3; page++) {
         if (page > 1) await new Promise(resolve => setTimeout(resolve, 1100));
-        const backupResponse = await fetch(`https://api.jikan.moe/v4/top/anime?page=${page}&limit=25&sfw=true`, {
+        const backupResponse = await fetch(`https://api.tenrai.org/v1/top/anime?page=${page}&limit=25&sfw=true`, {
           headers: { "Accept": "application/json" }
         });
         if (!backupResponse.ok) throw new Error(`Backup catalogue request failed (${backupResponse.status}) on page ${page}`);
@@ -1773,8 +1994,11 @@ async function loadAutomaticAnimeCatalogue(forceReload = false) {
           genre: genreText.toUpperCase(),
           symbol: "✦",
           description,
-          about: `${anime.type || "Anime"}${anime.year ? ` · ${anime.year}` : ""}${anime.episodes ? ` · ${anime.episodes} episodes` : ""}. Catalogue data supplied by MyAnimeList via Jikan. Video availability depends on authorized viewing sources.`,
-          posterImage
+          about: `${anime.type || "Anime"}${anime.year ? ` · ${anime.year}` : ""}${anime.episodes ? ` · ${anime.episodes} episodes` : ""}. Catalogue data supplied by MyAnimeList via Tenrai. Video availability depends on authorized viewing sources.`,
+          posterImage,
+          malId: anime.mal_id || null,
+          episodeCount: anime.episodes || null,
+          dataSource: "jikan"
         };
 
         const card = document.createElement("article");
@@ -1890,4 +2114,3 @@ async function loadAutomaticAnimeCatalogue(forceReload = false) {
 }
 
 loadAutomaticAnimeCatalogue();
-Response complete
