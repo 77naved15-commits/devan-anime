@@ -278,3 +278,19 @@ footer{border-color:#ffffff17;background:#080812}
   .anime-card strong{font-size:13px;line-height:1.35}
   .anime-card small{font-size:9px;min-height:34px}
 }
+
+/* Shared automatic episode guide for every anime detail page */
+.generic-episode-section{max-width:1100px;margin:0 auto}
+.generic-episode-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0;color:#aaa5b8;font-size:11px}
+.generic-episode-section .episode-list{display:grid;gap:10px}
+.generic-episode-section .episode-row{display:flex;align-items:center;gap:14px;padding:14px;background:linear-gradient(145deg,#171424,#10101a);border:1px solid #ffffff16;border-radius:10px}
+.generic-episode-section .episode-number{flex:0 0 42px;height:42px;display:grid;place-items:center;border-radius:8px;background:#8d55e522;color:#d4baff;font:700 12px Orbitron,sans-serif}
+.generic-episode-section .episode-copy{flex:1;min-width:0}
+.generic-episode-section .episode-copy strong{display:block;color:#f3efff;font-size:12px}
+.generic-episode-section .episode-copy small{display:block;color:#9c8dbb;font-size:9px;margin-top:5px}
+.generic-episode-section .episode-summary{margin-top:5px;overflow-wrap:anywhere}
+.generic-episode-section .episode-actions{display:flex;gap:8px;flex-wrap:wrap}
+.generic-episode-section .episode-watch{white-space:nowrap}
+.generic-episode-more{text-align:center;padding:18px 0 4px}
+#watchAnimeTitle{color:inherit}
+@media(max-width:600px){.generic-episode-toolbar{align-items:flex-start;flex-direction:column}.generic-episode-section .episode-row{align-items:flex-start;gap:9px;padding:11px}.generic-episode-section .episode-number{flex-basis:34px;height:34px;font-size:10px}.generic-episode-section .episode-actions{flex-direction:column}.generic-episode-section .episode-actions button{padding:9px 10px;font-size:8px}.generic-episode-section .episode-summary{font-size:9px}}
