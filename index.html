@@ -366,6 +366,25 @@
       <p class="legal-note">Episode entries and synopses are an index only. Devan Anime does not host video streams.</p>
     </section>
 
+    <section class="section episode-section generic-episode-section" id="genericEpisodes" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">AUTOMATIC EPISODE INDEX</p>
+          <h2 id="genericEpisodeHeading">Episode <em>Guide</em></h2>
+        </div>
+        <span class="section-note" id="genericEpisodeStatus">Loading episode information…</span>
+      </div>
+      <div class="generic-episode-toolbar">
+        <span id="genericEpisodeCount">Episode information supplied by the public catalogue.</span>
+        <button class="secondary-btn" id="refreshGenericEpisodes" type="button">↻ REFRESH</button>
+      </div>
+      <div class="episode-list" id="genericEpisodeList"></div>
+      <div class="generic-episode-more">
+        <button class="secondary-btn" id="loadMoreGenericEpisodes" type="button" hidden>LOAD MORE EPISODES</button>
+      </div>
+      <p class="legal-note">Episode titles and numbering are catalogue metadata. Video playback is available only for videos you own or are authorized to use.</p>
+    </section>
+
     <section class="section detail-info">
       <div class="section-heading">
         <div>
@@ -415,10 +434,10 @@
 
     <section class="watch-shell">
 
-      <button class="back-btn" onclick="closeWatchPage()">← BACK TO DRAGON BALL</button>
+      <button class="back-btn" onclick="closeWatchPage()">← BACK TO ANIME</button>
 
       <p class="eyebrow">DEVAN ANIME · NOW WATCHING</p>
-      <h1>Dragon Ball <em>Watch</em></h1>
+      <h1><span id="watchAnimeTitle">Dragon Ball</span> <em>Watch</em></h1>
 
       <div class="watch-player" id="watchPlayer">
 
@@ -437,7 +456,7 @@
       </div>
 
       <p class="legal-note video-test-note" aria-live="polite">
-        Select a published episode to load its authorized video.
+        Select an episode to check for an authorized video.
       </p>
 
       <div class="watch-meta">
@@ -447,8 +466,8 @@
         <p class="watch-episode-summary" id="watchEpisodeDescription"></p>
 
         <div class="episode-navigation">
-          <button id="prevEpisodeBtn" type="button" onclick="changeEpisode(-1)">← PREVIOUS</button>
-          <button id="nextEpisodeBtn" type="button" onclick="changeEpisode(1)">NEXT →</button>
+          <button id="prevEpisodeBtn" type="button">← PREVIOUS</button>
+          <button id="nextEpisodeBtn" type="button">NEXT →</button>
         </div>
 
         <div id="watchEpisodeList"></div>
@@ -467,8 +486,8 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="script.js?v=20261224-2" defer></script>
-  <script src="public-episodes.js?v=20261224-2" defer></script>
+  <script src="script.js?v=20261229-episodes1" defer></script>
+  <script src="public-episodes.js?v=20261229-episodes1" defer></script>
   <script src="anime-browse.js?v=1" defer></script>
 <!-- DEVAN ANIME 320x50 BANNER -->
 <script>
