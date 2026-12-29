@@ -11,6 +11,14 @@ const animeNames = {
   "one-piece": "One Piece",
   "attack-on-titan": "Attack on Titan"
 };
+
+// Reuse the last anime opened on the public catalogue so the admin can publish
+// episode metadata/video URLs for any automatically generated anime card.
+try {
+  const lastAnimeId = localStorage.getItem("devanAnimeCurrentId");
+  const animeIdInput = document.getElementById("animeId");
+  if (lastAnimeId && animeIdInput) animeIdInput.value = lastAnimeId;
+} catch {}
 let editingId = null;
 
 function showStatus(node, message, isError = false) {
@@ -36,6 +44,11 @@ function setLoggedIn(value) {
 function resetForm() {
   editingId = null;
   episodeForm.reset();
+  try {
+    const lastAnimeId = localStorage.getItem("devanAnimeCurrentId");
+    const animeIdInput = document.getElementById("animeId");
+    if (lastAnimeId && animeIdInput) animeIdInput.value = lastAnimeId;
+  } catch {}
   document.getElementById("episodeStatus").value = "published";
   document.getElementById("formHeading").textContent = "ADD NEW EPISODE";
   document.getElementById("saveEpisodeBtn").textContent = "＋ SAVE EPISODE";
